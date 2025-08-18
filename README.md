@@ -6,8 +6,11 @@
 
 ## Work Break Down Structure
 ### Scott Ma
-- Backend
+- Backend 
+    PHP code, security/authentication feature
 - Database
 ### Spa Mahapiyasilp
 - Frontend
+    User interface(HTML,CSS,JS),
 - Aesthetics
+    Using Bootstrap or Select2
