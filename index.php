@@ -40,16 +40,41 @@ $volunteer_event_stmt->execute();
         body, footer {
             background-color: lightgray;
         }
+        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            width: 200px;
+            background-color: #f8f9fa;
+        }
+        li a {
+            display: block;
+            color: #000;
+            padding: 8px 16px;
+            text-decoration: none;
+        }
+        /* Change the link color on hover */
+        li a:hover {
+            background-color: #555;
+            color: white;
+        }
     </style>
 </head>
 <body>
 <h1>Community Link</h1>
 
-<p><a href="insert_organisation.php">Add new volunteer organisation</a></p>
-<p><a href="insert_volunteer.php">Add new volunteer</a></p>
-<p><a href="#">Add new event</a></p>
-<p><a href="#">Add new user</a></p>
-<p><a href="#">Contact us</a></p>
+<nav>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="insert_organisation.php">Add Organisation</a></li>
+        <li><a href="insert_volunteer.php">Add Volunteer</a></li>
+        <li><a href="#">Add Event</a></li>
+        <li><a href="#">Add User</a></li>
+        <li><a href="#">Contact Us</a></li>
+    </ul>
+</nav>
+
+<br><br>
 
 <table class="table">
     <thead>
@@ -70,7 +95,7 @@ $volunteer_event_stmt->execute();
             <td class="contact-name"><?= $row->contact_name ?></td>
             <td><?= $row->contact_email ?></td>
             <td><?=$row->contact_phone ?></td>
-            <td><a href="#<?= $row->org_id ?>">Update</a><a href="#<?=$row->org_id ?>" class="delete-org">Delete</a></td>
+            <td><a href="#<?= $row->org_id ?>">Update</a> <br> </brr><a href="#<?=$row->org_id ?>" class="delete-org">Delete</a></td>
         </tr>
     </tbody>
     <?php endwhile; ?>
@@ -108,7 +133,7 @@ $volunteer_event_stmt->execute();
             <img src="volunteers_profiles/default.jpg" width="100">
             <?php endif; ?>
         </td>
-        <td><a href="#<?= $row->volunteer_id ?>">Update</a><a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile; ?>
@@ -137,7 +162,7 @@ $volunteer_event_stmt->execute();
         <td><?= $row->description ?></td>
         <td><?=$row->date ?></td>
         <td><?=$row->org_id ?></td>
-        <td><a href="#<?= $row->event_id ?>">Update</a><a href="#<?=$row->event_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="#<?= $row->event_id ?>">Update</a> <br> <a href="#<?=$row->event_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile; ?>
@@ -160,7 +185,7 @@ $volunteer_event_stmt->execute();
         <th scope="row"><?= $row->user_id ?></th>
         <td class="username"><?= $row->username ?></td>
         <td><?= $row->password ?></td>
-        <td><a href="#<?= $row->user_id ?>">Update</a><a href="#<?=$row->user_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="#<?= $row->user_id ?>">Update</a> <br> <a href="#<?=$row->user_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile; ?>
@@ -180,7 +205,7 @@ $volunteer_event_stmt->execute();
     <tr>
         <td><?= $row->first_name . ' ' . $row->last_name ?></td>
         <td><?= $row->event_title . ' at ' . $row->event_location ?></td>
-        <td><a href="#<?= $row->volunteer_id ?>">Update</a><a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile; ?>
