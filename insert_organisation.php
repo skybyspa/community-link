@@ -1,34 +1,24 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    include("connection.php");
-    /**
-     * @var string $db_hostname
-     * @var string $db_name
-     * @var string $db_username
-     * @var string $db_password
-     */
+global $dbh;
+require_once("connection.php");
 
-    $dsn = "mysql:host=$db_hostname;dbname=$db_name;charset=utf8;";
-    $dbh = new PDO($dsn, $db_username, $db_password);
+$orgName      = $_POST['orgName']      ?? '';
+$contactName  = $_POST['contactName']  ?? '';
+$contactEmail = $_POST['contactEmail'] ?? '';
+$contactPhone = $_POST['contactPhone'] ?? '';
 
-    $orgName      = $_POST['orgName']      ?? '';
-    $contactName  = $_POST['contactName']  ?? '';
-    $contactEmail = $_POST['contactEmail'] ?? '';
-    $contactPhone = $_POST['contactPhone'] ?? '';
-
-    if (!empty($orgName) && !empty($contactName)) {
-        $query = "INSERT INTO Organisation (org_name, contact_name, contact_email, contact_phone)
-                  VALUES (:orgName, :contactName, :contactEmail, :contactPhone)";
-        $stmt = $dbh->prepare($query);
-        $stmt->execute([
-            ':orgName' => $orgName,
-            ':contactName' => $contactName,
-            ':contactEmail' => $contactEmail,
-            ':contactPhone' => $contactPhone
-        ]);
-        header("Location: organisation.php");
-        exit;
-    }
+if (!empty($orgName) && !empty($contactName)) {
+    $query = "INSERT INTO Organisation (org_name, contact_name, contact_email, contact_phone)
+              VALUES (:orgName, :contactName, :contactEmail, :contactPhone)";
+    $stmt = $dbh->prepare($query);
+    $stmt->execute([
+        ':orgName' => $orgName,
+        ':contactName' => $contactName,
+        ':contactEmail' => $contactEmail,
+        ':contactPhone' => $contactPhone
+    ]);
+    header("Location: index.php");
+    exit;
 }
 ?>
 <!DOCTYPE html>

@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             ':status' => $status,
             ':profile_picture' => $profile
         ]);
-        header("Location: volunteer.php");
+        header("Location: index.php");
         exit;
     }
 }
