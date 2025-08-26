@@ -1,3 +1,5 @@
+// Main home page
+
 <?php
 global $dbh;
 require_once("connection.php");
