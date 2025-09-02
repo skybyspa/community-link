@@ -1,8 +1,9 @@
-DROP TABLE IF EXISTS organisation;
-DROP TABLE IF EXISTS volunteer;
-DROP TABLE IF EXISTS events;
-DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS volunteer_event;
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS volunteer;
+DROP TABLE IF EXISTS organisation;
+DROP TABLE IF EXISTS users;
+
 
 CREATE TABLE organisation ( -- partner organisations
    org_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -20,7 +21,7 @@ CREATE TABLE volunteer (
     email VARCHAR(100) NOT NULL,
     phone VARCHAR(20),
     status ENUM('inactive','active') DEFAULT 'inactive',
-    profile_picture VARCHAR(255) --filename in subdirectory called volunteer_profiles.
+    profile_picture VARCHAR(255) /*filename in subdirectory called volunteer_profiles.*/
 );
 
 CREATE TABLE events (
@@ -66,7 +67,7 @@ VALUES
 
     -- new data
     ('Food for Animal', 'Stacey Houston', 'euismod@aol.couk', '1-473-463-8853'),
-    ('Blue Earth Initiative', 'porttitor.tellus@aol.net', '1-576-313-1278'),
+    ('Blue Earth Initiative', 'Alex Williams', 'porttitor.tellus@aol.net', '1-576-313-1278'),
     ('Water for All', 'Acton Pittman', 'porttitor.tellus@protonmail.org', '1-616-260-5266'),
     ('Candy for All', 'Jayme Coleman', 'nec.leo@hotmail.com', '1-314-862-9461'),
     ('Chocolate for All', 'Sawyer Hicks', 'lectus.pede@icloud.ca', '1-238-651-7364'),

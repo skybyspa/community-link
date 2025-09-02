@@ -34,6 +34,7 @@ $volunteer_event_stmt->execute();
     <meta charset="utf-8">
 
     <title>List Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
 
     <style>
         table, tr, th, td {
@@ -97,7 +98,7 @@ $volunteer_event_stmt->execute();
             <td class="contact-name"><?= $row->contact_name ?></td>
             <td><?= $row->contact_email ?></td>
             <td><?=$row->contact_phone ?></td>
-            <td><a href="#<?= $row->org_id ?>">Update</a> <br> </brr><a href="#<?=$row->org_id ?>" class="delete-org">Delete</a></td>
+            <td><a href="#<?= $row->org_id ?>">Update</a> <brr> </brr><a href="#<?=$row->org_id ?>" class="delete-org">Delete</a></td>
         </tr>
     </tbody>
     <?php endwhile; ?>
@@ -227,11 +228,13 @@ $volunteer_event_stmt->execute();
 <!--</script>-->
 </body>
 <footer>
-    <br><br>
-    <hr>
-    <p>© Copyright 2025</p>
-    <p>FIT2104 Assessment 3</p>
-    <p>Author: Spa M. & Scott W.</p>
+    <div class="container">
+        <p>© Copyright 2025</p>
+        <p>FIT2104 Assessment 3</p>
+        <p>Author: Spa M. & Scott W.</p>
+    </div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
 </html>
 
