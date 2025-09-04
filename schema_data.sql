@@ -1,106 +1,151 @@
-DROP TABLE IF EXISTS organisation;
-DROP TABLE IF EXISTS volunteer;
-DROP TABLE IF EXISTS events;
-DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS volunteer_event;
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS volunteers;
+DROP TABLE IF EXISTS organisations;
+DROP TABLE IF EXISTS users;
 
-CREATE TABLE organisation ( -- partner organisations
-   org_id INT AUTO_INCREMENT PRIMARY KEY,
-   org_name VARCHAR(100) NOT NULL,
-   contact_name VARCHAR(100),
-   contact_email VARCHAR(100),
-   contact_phone VARCHAR(20)
+-- Organisations table
+CREATE TABLE organisations (
+                              org_id INT AUTO_INCREMENT PRIMARY KEY,
+                              org_name VARCHAR(100) NOT NULL,
+                              contact_name VARCHAR(100),
+                              contact_email VARCHAR(100),
+                              contact_phone VARCHAR(20)
 );
 
-CREATE TABLE volunteer (
-    volunteer_id INT AUTO_INCREMENT PRIMARY KEY,
-    first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(50) NOT NULL,
-    dob DATE,
-    email VARCHAR(100) NOT NULL,
-    phone VARCHAR(20),
-    status ENUM('inactive','active') DEFAULT 'inactive',
-    profile_picture VARCHAR(255) --filename in subdirectory called volunteer_profiles.
+-- Volunteers table
+CREATE TABLE volunteers (
+                            volunteer_id INT AUTO_INCREMENT PRIMARY KEY,
+                            full_name VARCHAR(100) NOT NULL,
+                            email VARCHAR(100) NOT NULL,
+                            phone VARCHAR(20),
+                            skills TEXT,
+                            profile_picture VARCHAR(255),
+                            status ENUM('inactive','active') DEFAULT 'inactive'
 );
 
+-- Events table
 CREATE TABLE events (
-    event_id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(150) NOT NULL,
-    location VARCHAR(150),
-    description TEXT,
-    date DATE NOT NULL,
-    org_id INT,
-    FOREIGN KEY (org_id) REFERENCES organisation(org_id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+                        event_id INT AUTO_INCREMENT PRIMARY KEY,
+                        title VARCHAR(150) NOT NULL,
+                        location VARCHAR(150),
+                        description TEXT,
+                        date DATE NOT NULL,
+                        org_id INT
 );
 
+-- Users table
 CREATE TABLE users (
-   user_id INT AUTO_INCREMENT PRIMARY KEY,
-   username VARCHAR(50) NOT NULL UNIQUE,
-   password VARCHAR(255) NOT NULL
+                       user_id INT AUTO_INCREMENT PRIMARY KEY,
+                       username VARCHAR(50) NOT NULL UNIQUE,
+                       password VARCHAR(255) NOT NULL
 );
 
+-- Volunteer_Event table (junction table)
 CREATE TABLE volunteer_event (
-    volunteer_id INT,
-    event_id INT,
-    PRIMARY KEY (volunteer_id, event_id),
-    FOREIGN KEY (volunteer_id) REFERENCES volunteer(volunteer_id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    FOREIGN KEY (event_id) REFERENCES events(event_id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+                                 volunteer_id INT,
+                                 event_id INT,
+                                 PRIMARY KEY (volunteer_id, event_id)
 );
 
--- Note* Generator used to create fake records
+-- Foreign keys
+ALTER TABLE events
+    ADD CONSTRAINT fk_events_org
+        FOREIGN KEY (org_id) REFERENCES organisations(org_id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE;
 
+ALTER TABLE volunteer_event
+    ADD CONSTRAINT fk_volunteer_event_volunteer
+        FOREIGN KEY (volunteer_id) REFERENCES volunteers(volunteer_id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE;
 
--- Insert partner organisations
-INSERT INTO organisation (org_name, contact_name, contact_email, contact_phone)
+ALTER TABLE volunteer_event
+    ADD CONSTRAINT fk_volunteer_event_event
+        FOREIGN KEY (event_id) REFERENCES events(event_id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE;
+
+-- *NOTE generator was used to create fake records
+
+-- Organisations
+INSERT INTO organisations (org_name, contact_name, contact_email, contact_phone)
 VALUES
     ('Helping Hands Australia', 'Sarah Thompson', 'sarah.thompson@hha.org.au', '0412 345 678'),
     ('Green Earth Initiative', 'Daniel Wright', 'daniel.wright@greenearth.org.au', '0423 987 654'),
     ('Food for All', 'Emily Chen', 'emily.chen@foodforall.org.au', '0401 234 567'),
-    ('Community Care Network', 'Michael Johnson', 'm.johnson@ccn.org.au', '0434 876 543');
+    ('Community Care Network', 'Michael Johnson', 'm.johnson@ccn.org.au', '0434 876 543'),
+    ('Food for Animal', 'Stacey Houston', 'euismod@aol.couk', '1-473-463-8853'),
+    ('Blue Earth Initiative', 'Alex Williams', 'porttitor.tellus@aol.net', '1-576-313-1278'),
+    ('Water for All', 'Acton Pittman', 'porttitor.tellus@protonmail.org', '1-616-260-5266'),
+    ('Candy for All', 'Jayme Coleman', 'nec.leo@hotmail.com', '1-314-862-9461'),
+    ('Chocolate for All', 'Sawyer Hicks', 'lectus.pede@icloud.ca', '1-238-651-7364'),
+    ('Red Mars Initiative', 'Hilel Trevino', 'vel.venenatis@icloud.edu', '1-227-748-4714'),
+    ('Sunrise Volunteers', 'Tara McKenzie', 'tara.m@sunrise.org', '0491 222 333'),
+    ('Ocean Protectors', 'James Lee', 'j.lee@oceanprotect.org', '0472 111 555');
 
--- Insert volunteers (profile pictures just filenames in volunteer_profiles/)
-INSERT INTO volunteer (first_name, last_name, dob, email, phone, status, profile_picture)
+-- Volunteers
+INSERT INTO volunteers (full_name, email, phone, skills, status, profile_picture)
 VALUES
-    ('Amy', 'Williams', '1995-04-12', 'amy.williams@gmail.com', '0411 222 333', 'active', 'Lab03_Group02/volunteer_profiles/amy_williams.jpg'),
-    ('Liam', 'Brown', '2000-09-21', 'liam.brown@gmail.com', '0422 111 444', 'inactive', 'volunteer_profiles/liam_brown.jpg'),
-    ('Sophia', 'Nguyen', '1998-02-05', 'sophia.nguyen@gmail.com', '0433 555 666', 'active', 'volunteer_profiles/sophia_nguyen.png'),
-    ('Ethan', 'Patel', '1992-07-19', 'ethan.patel@gmail.com', '0409 777 888', 'inactive', 'volunteer_profiles/ethan_patel.png'),
-    ('Chloe', 'Smith', '2001-11-30', 'chloe.smith@gmail.com', '0410 999 000', 'active', 'volunteer_profiles/chloe_smith.jpg');
+    ('Amy Williams', 'amy.williams@gmail.com', '0411 222 333', 'First Aid, Event Planning', 'active', 'amy_williams.jpg'),
+    ('Liam Brown', 'liam.brown@gmail.com', '0422 111 444', 'Fundraising, Communication', 'inactive', 'liam_brown.jpg'),
+    ('Sophia Nguyen', 'sophia.nguyen@gmail.com', '0433 555 666', 'Cooking, Logistics', 'active', 'sophia_nguyen.jpg'),
+    ('Ethan Patel', 'ethan.patel@gmail.com', '0409 777 888', 'Photography, Social Media', 'inactive', 'ethan_patel.jpg'),
+    ('Chloe Smith', 'chloe.smith@gmail.com', '0410 999 000', 'Teaching, Mentoring', 'active', 'chloe_smith.jpg'),
+    ('Emma Johnson', 'emma.johnson@outlook.com', '0421 888 111', 'Public Speaking, Outreach', 'active', 'emma_johnson.jpg'),
+    ('Liam Williams', 'liam.williams@protonmail.com', '0432 777 222', 'Cooking, Driving', 'inactive', 'liam_williams.jpg'),
+    ('Olivia Brown', 'olivia.brown@yahoo.com', '0443 666 333', 'Animal Care, Gardening', 'active', 'olivia_brown.jpg'),
+    ('Noah Jones', 'noah.jones@gmail.com', '0454 555 444', 'Event Setup, Cleaning', 'active', 'noah_jones.jpg'),
+    ('Ava Garcia', 'ava.garcia@icloud.com', '0465 444 555', 'Fundraising, Catering', 'inactive', 'ava_garcia.jpg'),
+    ('Isabella Lopez', 'isabella.lopez@gmail.com', '0476 123 456', 'IT Support, Data Entry', 'active', 'isabella_lopez.jpg'),
+    ('Mason Clark', 'mason.clark@hotmail.com', '0487 234 567', 'Logistics, Driving', 'active', 'mason_clark.jpg');
 
--- Insert sample events
+-- Events
 INSERT INTO events (title, location, description, date, org_id)
 VALUES
-    ('Community Clean-Up Day', 'Central Park, Sydney',
-     'Join us for a day of cleaning and restoring our community park.',
-     '2025-09-15', 2), -- Green Earth Initiative
+    ('Community Clean-Up Day', 'Central Park, Sydney', 'Cleaning and restoring the park.', '2025-09-15', 2),
+    ('Food Drive for Families', 'Town Hall, Melbourne', 'Collect and distribute food supplies.', '2025-10-05', 3),
+    ('Charity Fun Run', 'Botanic Gardens, Brisbane', '5km run for wellness programs.', '2025-11-01', 1),
+    ('Volunteer Training Workshop', 'Online (Zoom)', 'Training new volunteers.', '2025-09-25', 4),
+    ('Animal Shelter Day', 'Happy Paws Shelter, Adelaide', 'Helping with animal care.', '2025-10-12', 5),
+    ('Tree Planting Drive', 'National Park, Canberra', 'Reforestation event.', '2025-10-20', 6),
+    ('Water Awareness Campaign', 'Beachfront, Perth', 'Promoting water conservation.', '2025-10-28', 7),
+    ('Candy for Kids', 'Community Hall, Hobart', 'Distributing sweets to children.', '2025-11-03', 8),
+    ('Chocolate Fundraiser', 'Shopping Mall, Darwin', 'Selling chocolates to raise funds.', '2025-11-10', 9),
+    ('Mars Awareness Seminar', 'Uni Auditorium, Sydney', 'Talks on Mars exploration.', '2025-11-15', 10),
+    ('Sunrise Walkathon', 'Coastal Walk, Gold Coast', 'Morning walk fundraiser.', '2025-11-20', 11),
+    ('Ocean Cleanup Dive', 'Great Barrier Reef', 'Underwater cleanup activity.', '2025-11-25', 12);
 
-    ('Food Drive for Families', 'Town Hall, Melbourne',
-     'Help us collect and distribute food supplies to families in need.',
-     '2025-10-05', 3), -- Food for All
-
-    ('Charity Fun Run', 'Botanic Gardens, Brisbane',
-     '5km fun run to raise funds for health and wellness programs.',
-     '2025-11-01', 1); -- Helping Hands Australia
-
--- Insert sample users
+-- Users
 INSERT INTO users (username, password)
 VALUES
     ('amy_w', 'password123'),
     ('liam_b', 'hunter2'),
     ('sophia_n', 's0ph!aPass'),
-    ('chloe_s', 'chloeSecure');
+    ('chloe_s', 'chloeSecure'),
+    ('emma_j', 'emmaPass!'),
+    ('liam_w', 'liamPW2025'),
+    ('olivia_b', 'oliviaSecure'),
+    ('noah_j', 'noahStrong'),
+    ('ava_g', 'avaPass#1'),
+    ('isabella_l', 'isaSafe2025'),
+    ('mason_c', 'masonPW@123'),
+    ('volunteer_admin', 'superSecure!');
 
--- Sample data (who signed up for which event)
+-- Volunteer_Event
 INSERT INTO volunteer_event (volunteer_id, event_id)
 VALUES
-    (1, 1), -- Amy Williams → Community Clean-Up Day
-    (3, 2), -- Sophia Nguyen → Food Drive
-    (5, 3), -- Chloe Smith → Charity Fun Run
-    (2, 1), -- Liam Brown → Community Clean-Up Day
-    (4, 4); -- Ethan Patel → Volunteer Training
+    (1, 1),  -- Amy → Clean-Up
+    (2, 1),  -- Liam → Clean-Up
+    (3, 2),  -- Sophia → Food Drive
+    (4, 4),  -- Ethan → Training
+    (5, 3),  -- Chloe → Fun Run
+    (6, 5),  -- Emma → Animal Shelter
+    (7, 6),  -- Liam W → Tree Planting
+    (8, 7),  -- Olivia → Water Awareness
+    (9, 8),  -- Noah → Candy for Kids
+    (10, 9), -- Ava → Chocolate Fundraiser
+    (11, 10), -- Isabella → Mars Seminar
+    (12, 12); -- Mason → Ocean Cleanup
+

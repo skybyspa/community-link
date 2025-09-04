@@ -1,0 +1,83 @@
+<?php
+
+global $dbh;
+require_once("connection.php");
+
+$volun_stmt = $dbh->prepare("SELECT * FROM `volunteers`");
+$volun_stmt->execute();
+?>
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <title>List Students</title>
+
+    <style>
+        table, tr, th, td {
+            border: 1px black solid;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Community Link</h1>
+
+<nav>
+    <ul>
+        <li><a href="newindex.php">Home</a></li>
+        <li><a href="events.php">Events</a></li>
+        <li><a href="volunteers.php">Volunteer</a></li>
+        <li><a href="organisations.php">Organisation</a></li>
+        <li><a href="users.php">Users</a></li>
+        <li><a href="contact_us.php">Contact Us</a></li>
+    </ul>
+</nav>
+
+<br><br>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Profile Picture</th>
+        <th scope="col">Full Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Phone</th>
+        <th scope="col">Skills</th>
+        <th scope="col">Status</th>
+        <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php while ($row = $volun_stmt->fetchObject()): ?>
+    <tr>
+        <th scope="row"><?= $row->volunteer_id ?></th>
+        <td>
+            <?php if (!empty($row->profile_picture)): ?>
+                <img src="volunteers_profiles/<?php echo $row->profile_picture; ?>" width="100">
+            <?php else: ?>
+                <img src="volunteers_profiles/default.png" width="100">
+            <?php endif; ?>
+        </td>
+        <td class="full-name"><?= $row->full_name ?></td>
+        <td><?= $row->email ?></td>
+        <td><?= $row->phone ?></td>
+        <td><?=$row->skills ?></td>
+        <td><?=$row->status ? 'inactive' : 'active' ?></td>
+        <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
+    </tr>
+    </tbody>
+    <?php endwhile; ?>
+</table>
+
+</body>
+<footer>
+    <br><br>
+    <hr>
+    <p>© Copyright 2025</p>
+    <p>FIT2104 Assessment 3</p>
+    <p>Author: Spa M. & Scott W.</p>
+</footer>
+</html>
