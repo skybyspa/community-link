@@ -6,6 +6,7 @@ DROP TABLE IF EXISTS users;
 
 -- Organisations table
 CREATE TABLE organisations (
+                            -- Assumptions: The org id is a surrogate key, not an external identifier
                               org_id INT AUTO_INCREMENT PRIMARY KEY,
                               org_name VARCHAR(100) NOT NULL,
                               contact_name VARCHAR(100),
@@ -89,10 +90,10 @@ VALUES
 INSERT INTO volunteers (full_name, email, phone, skills, status, profile_picture)
 VALUES
     ('Amy Williams', 'amy.williams@gmail.com', '0411 222 333', 'First Aid, Event Planning', 'active', 'amy_williams.jpg'),
-    ('Liam Brown', 'liam.brown@gmail.com', '0422 111 444', 'Fundraising, Communication', 'inactive', 'liam_brown.jpg'),
+    ('Liam Boston', 'liam.boston@gmail.com', '0422 111 444', 'Fundraising, Communication', 'inactive', 'liam_boston.jpg'),
     ('Sophia Nguyen', 'sophia.nguyen@gmail.com', '0433 555 666', 'Cooking, Logistics', 'active', 'sophia_nguyen.jpg'),
     ('Ethan Patel', 'ethan.patel@gmail.com', '0409 777 888', 'Photography, Social Media', 'inactive', 'ethan_patel.jpg'),
-    ('Chloe Smith', 'chloe.smith@gmail.com', '0410 999 000', 'Teaching, Mentoring', 'active', 'chloe_smith.jpg'),
+    ('Chloe Smitha', 'chloe.smitha@gmail.com', '0410 999 000', 'Teaching, Mentoring', 'active', 'chloe_smitha.jpg'),
     ('Emma Johnson', 'emma.johnson@outlook.com', '0421 888 111', 'Public Speaking, Outreach', 'active', 'emma_johnson.jpg'),
     ('Liam Williams', 'liam.williams@protonmail.com', '0432 777 222', 'Cooking, Driving', 'inactive', 'liam_williams.jpg'),
     ('Olivia Brown', 'olivia.brown@yahoo.com', '0443 666 333', 'Animal Care, Gardening', 'active', 'olivia_brown.jpg'),

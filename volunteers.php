@@ -12,7 +12,7 @@ $volun_stmt->execute();
 <head>
     <meta charset="utf-8">
 
-    <title>List Students</title>
+    <title>List Volunteers</title>
 
     <style>
         table, tr, th, td {
@@ -28,8 +28,8 @@ $volun_stmt->execute();
     <ul>
         <li><a href="newindex.php">Home</a></li>
         <li><a href="events.php">Events</a></li>
-        <li><a href="volunteers.php">Volunteer</a></li>
-        <li><a href="organisations.php">Organisation</a></li>
+        <li><a href="volunteers.php">Volunteers</a></li>
+        <li><a href="organisations.php">Organisations</a></li>
         <li><a href="users.php">Users</a></li>
         <li><a href="contact_us.php">Contact Us</a></li>
     </ul>
@@ -65,7 +65,7 @@ $volun_stmt->execute();
         <td><?= $row->email ?></td>
         <td><?= $row->phone ?></td>
         <td><?=$row->skills ?></td>
-        <td><?=$row->status ? 'inactive' : 'active' ?></td>
+        <td><?=$row->status ?></td>
         <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
@@ -74,10 +74,12 @@ $volun_stmt->execute();
 
 </body>
 <footer>
-    <br><br>
     <hr>
-    <p>© Copyright 2025</p>
-    <p>FIT2104 Assessment 3</p>
-    <p>Author: Spa M. & Scott W.</p>
+    <ul>
+        <li>CommunityLink</li>
+        <li>© Copyright 2025</li>
+        <li><a href="contact_us.php">Contact Us</a></li>
+        <li>Powered By: Spa M. & Scott W.</li>
+    </ul>
 </footer>
 </html>

@@ -24,8 +24,8 @@ require_once("connection.php");
     <ul>
         <li><a href="newindex.php">Home</a></li>
         <li><a href="events.php">Events</a></li>
-        <li><a href="volunteers.php">Volunteer</a></li>
-        <li><a href="organisations.php">Organisation</a></li>
+        <li><a href="volunteers.php">Volunteers</a></li>
+        <li><a href="organisations.php">Organisations</a></li>
         <li><a href="users.php">Users</a></li>
         <li><a href="contact_us.php">Contact Us</a></li>
     </ul>
@@ -51,7 +51,7 @@ require_once("connection.php");
         <li>CommunityLink</li>
         <li>© Copyright 2025</li>
         <li><a href="contact_us.php">Contact Us</a></li>
-        <li>Power By: Spa M. & Scott W.</li>
+        <li>Powered By: Spa M. & Scott W.</li>
     </ul>
 </footer>
 </html>
