@@ -184,7 +184,7 @@ $volunteer_event_stmt->execute();
                             <img src="volunteers_profiles/default.jpg" width="100">
                         <?php endif; ?>
                     </td>
-                    <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
+                    <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="Volunteer/delete.php?volunteer_id=<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
                 </tr>
                 </tbody>
                 <?php endwhile; ?>
