@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
     try {
 
         $profilePicturePath = null;
+        $filename = null;
 
         // Handle file upload if provided
         if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
@@ -18,8 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
                 $filename = basename($_FILES['file']['name']);
 
                 $fileDestination = "../volunteers_profiles" . DIRECTORY_SEPARATOR . $_FILES['file']['name'];
-
-                var_dump($fileDestination);
 
                 if (move_uploaded_file($_FILES['file']['tmp_name'], $fileDestination)) {
                     echo "<h1>File is uploaded and stored successfully!</h1>";
@@ -91,7 +90,7 @@ else:
         <textarea id="skills" name="skills" cols="40" rows="5" required></textarea><br>
 
         <label for="profile-photo">Profile photo (JPG or PNG):</label><br>
-        <input type="file" id="file" name="file"><br><br>
+        <input type="file" id="file" name="file" required><br><br>
 
         <label><input type="checkbox" name="status"> Inactive</label><br>
 

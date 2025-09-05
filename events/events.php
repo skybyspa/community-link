@@ -8,20 +8,6 @@ $event_stmt = $dbh->prepare("
     FROM events e
     JOIN organisations o ON e.org_id = o.org_id;");
 $event_stmt->execute();
-
-// return as associative array
-$event = $event_stmt->fetch(PDO::FETCH_ASSOC);
-
-$events_volun_stmt = $dbh->prepare(
-    "SELECT
-    v.full_name AS volunteer_name,
-    e.title AS event_title,
-    o.org_name AS org_name
-    FROM volunteer_event ve
-    JOIN volunteers v ON ve.volunteer_id = v.volunteer_id
-    JOIN events e ON ve.event_id = e.event_id
-    JOIN organisations o ON e.org_id = o.org_id;");
-$events_volun_stmt->execute();
 ?>
 
 <!doctype html>
@@ -55,6 +41,7 @@ $events_volun_stmt->execute();
 <br><br>
 
 <button><a href="addEvents.php">Add new event</a></button>
+<button><a href="viewParticipants.php">View participants</a></button>
 
 <br><br>
 
@@ -86,26 +73,6 @@ $events_volun_stmt->execute();
     <?php endwhile; ?>
 </table>
 
-<h2>Volunteers Participating in Events</h2>
-
-<table class="table">
-    <thead>
-    <tr>
-        <th scope="col">Full Name</th>
-        <th scope="col">Event Title</th>
-        <th scope="col">Event Organisation</th>
-    </tr>
-    </thead>
-    <tbody>
-    <?php while ($row = $events_volun_stmt->fetchObject()): ?>
-    <tr>
-        <td><?= $row->volunteer_name ?></td>
-        <td><?= $row->event_title ?></td>
-        <td><?= $row->org_name ?></td>
-    </tr>
-    </tbody>
-    <?php endwhile; ?>
-</table>
 <br><br>
 </body>
 <footer>
