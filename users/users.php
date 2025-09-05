@@ -1,7 +1,7 @@
 <?php
 
 global $dbh;
-require_once("connection.php");
+require_once("../connection.php");
 
 $user_stmt = $dbh->prepare("SELECT * FROM `users`");
 $user_stmt->execute();
@@ -12,7 +12,7 @@ $user_stmt->execute();
 <head>
     <meta charset="utf-8">
 
-    <title>List Volunteers</title>
+    <title>List Users</title>
 
     <style>
         table, tr, th, td {
@@ -37,6 +37,10 @@ $user_stmt->execute();
 
 <br><br>
 
+<button><a href="addUsers.php">Add new user</a></button>
+
+<br><br>
+
 <table class="table">
     <thead>
     <tr>
@@ -52,12 +56,14 @@ $user_stmt->execute();
         <th scope="row"><?= $row->user_id ?></th>
         <td class="username"><?= $row->username ?></td>
         <td><?= $row->password ?></td>
-        <td><a href="#<?= $row->user_id ?>">Update</a> <br> <a href="#<?=$row->user_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="updateUsers.php?user_id=<?= $row->user_id ?>">Update</a> <br> <a href="#<?=$row->user_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile;
     $user_stmt->closeCursor(); ?>
 </table>
+
+<br><br>
 
 </body>
 <footer>

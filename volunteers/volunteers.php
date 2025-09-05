@@ -1,7 +1,7 @@
 <?php
 
 global $dbh;
-require_once("connection.php");
+require_once("../connection.php");
 
 $volun_stmt = $dbh->prepare("SELECT * FROM `volunteers`");
 $volun_stmt->execute();
@@ -24,8 +24,6 @@ $volun_stmt->execute();
 
 <h1>Community Link</h1>
 
-<button><a href="addVolunteers.php">Add new volunteer</a></button>
-
 <nav>
     <ul>
         <li><a href="../index.php">Home</a></li>
@@ -36,6 +34,10 @@ $volun_stmt->execute();
         <li><a href="../contact_us.php">Contact Us</a></li>
     </ul>
 </nav>
+
+<br><br>
+
+<button><a href="addVolunteers.php">Add new volunteer</a></button>
 
 <br><br>
 
@@ -58,7 +60,7 @@ $volun_stmt->execute();
         <th scope="row"><?= $row->volunteer_id ?></th>
         <td>
             <?php if (!empty($row->profile_picture)): ?>
-                <img src="volunteers_profiles/<?php echo $row->profile_picture; ?>" width="100">
+                <img src="../volunteers_profiles/<?php echo $row->profile_picture; ?>" width="100">
             <?php else: ?>
                 <img src="../volunteers_profiles/default.png" width="100">
             <?php endif; ?>
@@ -74,6 +76,8 @@ $volun_stmt->execute();
     <?php endwhile;
     $volun_stmt->closeCursor();?>
 </table>
+
+<br><br>
 
 </body>
 <footer>

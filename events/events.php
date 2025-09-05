@@ -1,13 +1,27 @@
 <?php
 
 global $dbh;
-require_once("connection.php");
+require_once("../connection.php");
 
 $event_stmt = $dbh->prepare("
     SELECT e.event_id, e.title, e.location, e.description, e.date, o.org_name AS org_name
     FROM events e
-    JOIN organisations o ON e.org_id = o.org_id");
+    JOIN organisations o ON e.org_id = o.org_id;");
 $event_stmt->execute();
+
+// return as associative array
+$event = $event_stmt->fetch(PDO::FETCH_ASSOC);
+
+$events_volun_stmt = $dbh->prepare(
+    "SELECT
+    v.full_name AS volunteer_name,
+    e.title AS event_title,
+    o.org_name AS org_name
+    FROM volunteer_event ve
+    JOIN volunteers v ON ve.volunteer_id = v.volunteer_id
+    JOIN events e ON ve.event_id = e.event_id
+    JOIN organisations o ON e.org_id = o.org_id;");
+$events_volun_stmt->execute();
 ?>
 
 <!doctype html>
@@ -40,6 +54,11 @@ $event_stmt->execute();
 
 <br><br>
 
+<button><a href="addEvents.php">Add new event</a></button>
+
+<br><br>
+
+<h2>Events</h2>
 <table class="table">
     <thead>
     <tr>
@@ -61,12 +80,33 @@ $event_stmt->execute();
         <td><?= $row->description ?></td>
         <td><?=$row->date ?></td>
         <td><?=$row->org_name ?></td>
-        <td><a href="#<?= $row->event_id ?>">Update</a> <br> <a href="#<?=$row->event_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="#<?= $row->event_id ?>">Update</a> <br> <a href="#<?=$row->event_id ?>" class="delete-org">Delete</a> <br> <a href="addEventsVolunteer.php?event_id=<?= $event['event_id'] ?>">Assign Volunteers</a></td>
     </tr>
     </tbody>
     <?php endwhile; ?>
 </table>
 
+<h2>Volunteers Participating in Events</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">Full Name</th>
+        <th scope="col">Event Title</th>
+        <th scope="col">Event Organisation</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php while ($row = $events_volun_stmt->fetchObject()): ?>
+    <tr>
+        <td><?= $row->volunteer_name ?></td>
+        <td><?= $row->event_title ?></td>
+        <td><?= $row->org_name ?></td>
+    </tr>
+    </tbody>
+    <?php endwhile; ?>
+</table>
+<br><br>
 </body>
 <footer>
     <hr>
