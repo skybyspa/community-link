@@ -17,6 +17,6 @@ $query = "SELECT * FROM events ORDER BY title";
 $stmt = $dbh->prepare($query);
 
 if ($stmt->execute() && stmt->rowCount() > 0): {
-    <
+    <form>
 }
 
