@@ -3,6 +3,7 @@
 global $dbh;
 require_once("../authentication.php");
 
+
 $org_stmt = $dbh->prepare("SELECT * FROM `organisations`");
 $org_stmt->execute();
 ?>
@@ -12,7 +13,7 @@ $org_stmt->execute();
 <head>
     <meta charset="utf-8">
 
-    <title>List Volunteers</title>
+    <title>List Organisations</title>
 
     <style>
         table, tr, th, td {
@@ -37,6 +38,10 @@ $org_stmt->execute();
 
 <br><br>
 
+<button><a href="addOrganisations.php">Add new organisation</a></button>
+
+<br><br>
+
 <table class="table">
     <thead>
     <tr>
@@ -56,10 +61,12 @@ $org_stmt->execute();
         <td class="contact-name"><?= $row->contact_name ?></td>
         <td><?= $row->contact_email ?></td>
         <td><?=$row->contact_phone ?></td>
-        <td><a href="#<?= $row->org_id ?>">Update</a> <br> </brr><a href="#<?=$row->org_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="updateOrganisations.php?org_id=<?= $row->org_id ?>">Update</a> <br> </brr><a href="delete.php?org_id=<?=$row->org_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
-    <?php endwhile; ?>
+    <?php endwhile;
+    $org_stmt->closeCursor();
+    ?>
 </table>
 
 </body>

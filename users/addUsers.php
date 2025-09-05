@@ -1,0 +1,71 @@
+<?php
+global $dbh;
+require_once("../connection.php");
+
+// If the user has completed the form:
+if ($_SERVER['REQUEST_METHOD'] == 'POST'):
+    try {
+
+        // Add new volunteer
+        $query = "INSERT INTO `users`
+            (`username`, password) VALUES 
+            (:username, :password)";
+        $stmt = $dbh->prepare($query);
+
+        // Execute the query
+        $stmt->execute([
+            'username' => $_POST['username'],
+            'password' => $_POST['password'],
+        ]);
+
+        // And send the user back to where we were
+        header('Location: users.php');
+    } catch (PDOException $e) {
+        displayPDOError($e);
+    }
+else:
+    ?>
+
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Add Users</title>
+    </head>
+    <body>
+    <h1>Add New User</h1>
+
+    <nav>
+        <ul>
+            <li><a href="../index.php">Home</a></li>
+            <li><a href="../events/events.php">Events</a></li>
+            <li><a href="../volunteers/volunteers.php">Volunteers</a></li>
+            <li><a href="../organisations/organisations.php">Organisations</a></li>
+            <li><a href="users.php">Users</a></li>
+            <li><a href="../contact_us.php">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <form method="post">
+        <label for="username">Username:</label><br>
+        <input type="text" maxlength="16" id="username" name="username" required><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br>
+
+        <br>
+
+        <input type="submit" value="Add"><br><br>
+    </form>
+    </body>
+    <footer>
+        <hr>
+        <ul>
+            <li>CommunityLink</li>
+            <li>© Copyright 2025</li>
+            <li><a href="../contact_us.php">Contact Us</a></li>
+            <li>Powered By: Spa M. & Scott W.</li>
+        </ul>
+    </footer>
+    </html>
+<?php endif; ?>

@@ -37,6 +37,10 @@ $volun_stmt->execute();
 
 <br><br>
 
+<button><a href="addVolunteers.php">Add new volunteer</a></button>
+
+<br><br>
+
 <table class="table">
     <thead>
     <tr>
@@ -66,11 +70,14 @@ $volun_stmt->execute();
         <td><?= $row->phone ?></td>
         <td><?=$row->skills ?></td>
         <td><?=$row->status ?></td>
-        <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="delete.php?volunteer_id=<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="updateVolunteers.php?volunteer_id=<?= $row->volunteer_id ?>">Update</a> <br> <a href="delete.php?volunteer_id=<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
-    <?php endwhile; ?>
+    <?php endwhile;
+    $volun_stmt->closeCursor();?>
 </table>
+
+<br><br>
 
 </body>
 <footer>
