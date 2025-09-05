@@ -24,14 +24,16 @@ $volun_stmt->execute();
 
 <h1>Community Link</h1>
 
+<button><a href="addVolunteers.php">Add new volunteer</a></button>
+
 <nav>
     <ul>
-        <li><a href="newindex.php">Home</a></li>
-        <li><a href="events.php">Events</a></li>
+        <li><a href="../index.php">Home</a></li>
+        <li><a href="../events/events.php">Events</a></li>
         <li><a href="volunteers.php">Volunteers</a></li>
-        <li><a href="organisations.php">Organisations</a></li>
-        <li><a href="users.php">Users</a></li>
-        <li><a href="contact_us.php">Contact Us</a></li>
+        <li><a href="../organisations/organisations.php">Organisations</a></li>
+        <li><a href="../users/users.php">Users</a></li>
+        <li><a href="../contact_us.php">Contact Us</a></li>
     </ul>
 </nav>
 
@@ -58,7 +60,7 @@ $volun_stmt->execute();
             <?php if (!empty($row->profile_picture)): ?>
                 <img src="volunteers_profiles/<?php echo $row->profile_picture; ?>" width="100">
             <?php else: ?>
-                <img src="volunteers_profiles/default.png" width="100">
+                <img src="../volunteers_profiles/default.png" width="100">
             <?php endif; ?>
         </td>
         <td class="full-name"><?= $row->full_name ?></td>
@@ -69,7 +71,8 @@ $volun_stmt->execute();
         <td><a href="#<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
-    <?php endwhile; ?>
+    <?php endwhile;
+    $volun_stmt->closeCursor();?>
 </table>
 
 </body>
@@ -78,7 +81,7 @@ $volun_stmt->execute();
     <ul>
         <li>CommunityLink</li>
         <li>© Copyright 2025</li>
-        <li><a href="contact_us.php">Contact Us</a></li>
+        <li><a href="../contact_us.php">Contact Us</a></li>
         <li>Powered By: Spa M. & Scott W.</li>
     </ul>
 </footer>

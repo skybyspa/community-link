@@ -26,12 +26,12 @@ $org_stmt->execute();
 
 <nav>
     <ul>
-        <li><a href="newindex.php">Home</a></li>
-        <li><a href="events.php">Events</a></li>
-        <li><a href="volunteers.php">Volunteers</a></li>
+        <li><a href="../index.php">Home</a></li>
+        <li><a href="../events/events.php">Events</a></li>
+        <li><a href="../volunteers/volunteers.php">Volunteers</a></li>
         <li><a href="organisations.php">Organisations</a></li>
-        <li><a href="users.php">Users</a></li>
-        <li><a href="contact_us.php">Contact Us</a></li>
+        <li><a href="../users/users.php">Users</a></li>
+        <li><a href="../contact_us.php">Contact Us</a></li>
     </ul>
 </nav>
 
@@ -59,7 +59,9 @@ $org_stmt->execute();
         <td><a href="#<?= $row->org_id ?>">Update</a> <br> </brr><a href="#<?=$row->org_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
-    <?php endwhile; ?>
+    <?php endwhile;
+    $org_stmt->closeCursor();
+    ?>
 </table>
 
 </body>
@@ -68,7 +70,7 @@ $org_stmt->execute();
     <ul>
         <li>CommunityLink</li>
         <li>© Copyright 2025</li>
-        <li><a href="contact_us.php">Contact Us</a></li>
+        <li><a href="../contact_us.php">Contact Us</a></li>
         <li>Powered By: Spa M. & Scott W.</li>
     </ul>
 </footer>
