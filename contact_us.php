@@ -23,11 +23,6 @@ require_once("connection.php");
 <nav>
     <ul>
         <li><a href="index.php">Home</a></li>
-        <li><a href="events/events.php">Events</a></li>
-        <li><a href="volunteers/volunteers.php">Volunteers</a></li>
-        <li><a href="organisations/organisations.php">Organisations</a></li>
-        <li><a href="users/users.php">Users</a></li>
-        <li><a href="contact_us.php">Contact Us</a></li>
     </ul>
 </nav>
 
@@ -46,6 +41,17 @@ require_once("connection.php");
 <p><b>Geelong Office</b></p>
 <p>Mon - Fri (9am to 4pm)</p>
 <br>
+<?php
+// The message
+$msg = "Hello world!\nHello from PHP mail() in FIT2104 Lecture!";
+
+// Send email
+$mail = mail(
+    "",
+    "Subject of Hello World email",
+    $msg
+);
+?>
 
 </body>
 <footer>

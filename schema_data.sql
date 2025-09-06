@@ -3,6 +3,7 @@ DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS volunteers;
 DROP TABLE IF EXISTS organisations;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS messages;
 
 -- Organisations table
 CREATE TABLE organisations (
@@ -48,6 +49,8 @@ CREATE TABLE volunteer_event (
                                  event_id INT,
                                  PRIMARY KEY (volunteer_id, event_id)
 );
+
+
 
 -- Foreign keys
 ALTER TABLE events

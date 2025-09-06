@@ -1,8 +1,7 @@
 <?php
 ob_start();
-session_start();
 global $dbh;
-require_once("connection.php");
+require_once("authentication.php");
 
 ?>
 <!doctype html>
@@ -60,7 +59,7 @@ require_once("connection.php");
     </html>
 <?php else: ?>
     <?php
-        header("Location: login.php");
+        header("Location: ./login.php");
         exit;
     ?>
 <?php endif; ?>

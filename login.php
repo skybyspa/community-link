@@ -4,7 +4,7 @@ require_once("connection.php");
 global $dbh;
 
 if (isset($_SESSION['user_id'])) {
-    header("Location: index.php");
+    header("Location: ./index.php");
     exit;
 }
 
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id']  = $row->user_id;
 
 
-            header("Location: index.php");
+            header("Location: ./index.php");
             exit;
 
         } else {
@@ -59,6 +59,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <p>
     <a href="register.php">Or, register a new account</a>
+
 </p>
 </body>
+<footer>
+    <hr>
+    <ul>
+        <li>CommunityLink</li>
+        <li>© Copyright 2025</li>
+        <li><a href="contact_us.php">Contact Us</a></li>
+        <li>Powered By: Spa M. & Scott M.</li>
+    </ul>
+</footer>
 </html>
