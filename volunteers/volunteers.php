@@ -1,4 +1,7 @@
 <?php
+/**
+ * Author Spa, Scott
+ */
 
 global $dbh;
 require_once("../authentication.php");
