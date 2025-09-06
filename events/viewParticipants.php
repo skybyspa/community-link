@@ -45,9 +45,9 @@ $stmt = $dbh->prepare($query);
                     <?= $row->title ?>
                 </option>
             <?php endwhile; ?>
-    </select>
-    <input type="submit" value="Show Participants"/>
-</form>
+        </select>
+        <input type="submit" value="Show Participants"/>
+    </form>
 
 <?php endif; ?>
 

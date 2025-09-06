@@ -1,7 +1,7 @@
 <?php
 
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 
 $volun_stmt = $dbh->prepare("SELECT * FROM `volunteers`");
 $volun_stmt->execute();
@@ -71,7 +71,7 @@ $volun_stmt->execute();
         <td><?= $row->phone ?></td>
         <td><?=$row->skills ?></td>
         <td><?=$row->status ?></td>
-        <td><a href="updateVolunteers.php?volunteer_id=<?= $row->volunteer_id ?>">Update</a> <br> <a href="#<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="updateVolunteers.php?volunteer_id=<?= $row->volunteer_id ?>">Update</a> <br> <a href="delete.php?volunteer_id=<?=$row->volunteer_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile;

@@ -1,6 +1,6 @@
 <?php
 global $dbh;
-require_once("../connection.php");
+require_once("../authenication.php");
 
 if (empty($_GET['event_id'])) {
     header('Location: events.php');

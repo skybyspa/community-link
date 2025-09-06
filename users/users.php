@@ -1,7 +1,7 @@
 <?php
 
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 
 $user_stmt = $dbh->prepare("SELECT * FROM `users`");
 $user_stmt->execute();
@@ -57,7 +57,7 @@ $user_stmt->execute();
         <th scope="row"><?= $row->user_id ?></th>
         <td class="username"><?= $row->username ?></td>
         <td><?= $row->password ?></td>
-        <td><a href="updateUsers.php?user_id=<?= $row->user_id ?>">Update</a> <br> <a href="#<?=$row->user_id ?>" class="delete-org">Delete</a></td>
+        <td><a href="updateUsers.php?user_id=<?= $row->user_id ?>">Update</a> <br> <a href="delete.php?user_id=<?=$row->user_id ?>" class="delete-org">Delete</a></td>
     </tr>
     </tbody>
     <?php endwhile;
