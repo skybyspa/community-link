@@ -1,6 +1,6 @@
 <?php
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 
 // If the user has submitted the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):

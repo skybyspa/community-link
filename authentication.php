@@ -8,7 +8,7 @@ global $dbh;
 
 
 if (empty($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: /Lab03_Group02/login.php");
     exit;
 }
 
@@ -19,6 +19,6 @@ $user_stmt->execute([$_SESSION['user_id']]);
 if ($user_stmt->rowCount() == 0) {
     session_unset();
     session_destroy();
-    header("Location: login.php");
+    header("Location: /Lab03_Group02/login.php");
     exit;
 }

@@ -1,6 +1,6 @@
 <?php
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 
 // Get  event ID from query string
 if (!isset($_GET['event_id']) || empty($_GET['event_id'])) {

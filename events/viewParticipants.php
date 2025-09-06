@@ -29,7 +29,7 @@
 
 <?php
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 $query = "SELECT * FROM events ORDER BY title";
 $stmt = $dbh->prepare($query);
 ?>

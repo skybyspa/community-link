@@ -1,6 +1,6 @@
 <?php
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 
 // Test if org_id has been provided. If not, take user back to the listing page
 if (empty($_GET['org_id'])) {

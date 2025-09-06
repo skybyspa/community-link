@@ -1,6 +1,6 @@
 <?php
 global $dbh;
-require_once("../connection.php");
+require_once("../authentication.php");
 
 if (empty($_GET['volunteer_id'])) {
     header('Location: volunteers.php');
