@@ -43,6 +43,7 @@ $event = $event_stmt->fetch(PDO::FETCH_ASSOC);
 
 <br><br>
 
+<button onclick="history.back();">Back </button>
 <button><a href="addEvents.php">Add new event</a></button>
 <button><a href="viewParticipants.php">View participants</a></button>
 
@@ -70,7 +71,7 @@ $event = $event_stmt->fetch(PDO::FETCH_ASSOC);
         <td><?= $row->description ?></td>
         <td><?=$row->date ?></td>
         <td><?=$row->org_name ?></td>
-        <td><a href="#<?= $row->event_id ?>">Update</a> <br> <a href="#<?=$row->event_id ?>" class="delete-org">Delete</a> <br> <a href="addEventsVolunteer.php?event_id=<?= $event['event_id'] ?>">Volunteers</a></td>
+        <td><a href="updateEvents.php?event_id=<?= $row->event_id ?>">Update</a> <br> <a href="#<?=$row->event_id ?>" class="delete-org">Delete</a> <br> <a href="addEventsVolunteer.php?event_id=<?= $event['event_id'] ?>">Volunteers</a></td>
     </tr>
     </tbody>
     <?php endwhile; ?>

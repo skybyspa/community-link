@@ -49,6 +49,9 @@ else:
         </ul>
     </nav>
 
+    <br><br>
+    <button onclick="history.back();">Back </button><br><br>
+
     <form method="post">
         <label for="title">Event Title:</label><br>
         <input type="text" id="title" name="title" required><br><br>
@@ -57,7 +60,7 @@ else:
         <input type="text" id="location" name="location" required><br><br>
 
         <label for="description">Description:</label><br>
-        <textarea id="description" name="description"></textarea><br><br>
+        <textarea id="description" name="description" cols="40" rows="5"></textarea><br><br>
 
         <label for="date">Date:</label><br>
         <input type="date" id="date" name="date" required><br><br>

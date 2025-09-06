@@ -37,6 +37,7 @@ $user_stmt->execute();
 
 <br><br>
 
+<button onclick="history.back();">Back </button>
 <button><a href="addUsers.php">Add new user</a></button>
 
 <br><br>

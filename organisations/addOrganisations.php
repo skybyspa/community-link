@@ -48,6 +48,9 @@ else:
         </ul>
     </nav>
 
+    <br><br>
+    <button onclick="history.back();">Back </button><br><br>
+
     <form method="post">
         <label for="org_name">Organisation Name:</label><br>
         <input type="text" id="org_name" name="org_name" required><br><br>

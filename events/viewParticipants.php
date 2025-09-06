@@ -23,6 +23,9 @@
 </nav>
 
 <br><br>
+<button onclick="history.back();">Back </button>
+
+<br><br>
 
 <?php
 global $dbh;

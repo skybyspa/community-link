@@ -31,6 +31,10 @@ require_once("connection.php");
     </ul>
 </nav>
 
+<br><br>
+<button onclick="history.back();">Back </button>
+<br><br>
+
 <br>
 <h2>Email</h2>
 <p>hello@commlink.org.au</p>

@@ -37,6 +37,7 @@ $volun_stmt->execute();
 
 <br><br>
 
+<button onclick="history.back();">Back </button>
 <button><a href="addVolunteers.php">Add new volunteer</a></button>
 
 <br><br>

@@ -37,6 +37,7 @@ $org_stmt->execute();
 
 <br><br>
 
+<button onclick="history.back();">Back </button>
 <button><a href="addOrganisations.php">Add new organisation</a></button>
 
 <br><br>

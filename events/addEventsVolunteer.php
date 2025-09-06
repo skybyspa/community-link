@@ -55,7 +55,7 @@ $assigned = $assignedStmt->fetchAll(PDO::FETCH_COLUMN);
     <title>Assign Volunteers to Event</title>
 </head>
 <body>
-<h1>Assign Volunteers to: <?= htmlspecialchars($event['title']) ?> (<?= htmlspecialchars($event['date']) ?>)</h1>
+<h1>Assign Volunteers to: <?= $event['title'] ?></h1>
 
 <nav>
     <ul>
@@ -67,6 +67,9 @@ $assigned = $assignedStmt->fetchAll(PDO::FETCH_COLUMN);
         <li><a href="../contact_us.php">Contact Us</a></li>
     </ul>
 </nav>
+
+<br><br>
+<button onclick="history.back();">Back </button><br><br>
 
 <form method="post">
     <fieldset>

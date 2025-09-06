@@ -44,6 +44,16 @@ require_once("connection.php");
 </blockquote>
 <br>
 
+<br>
+<p><b>Why Volunteer?</b></p>
+<blockquote>
+    "Volunteering at Commlink lets you make a real difference, connect with your community,
+    and be part of something meaningful. Find purpose and happiness. Every contribution counts,
+    and every volunteer matters."<br>
+    <strong>— August Sunlight, CEO of Community Link</strong>
+</blockquote>
+<br>
+
 </body>
 <footer>
     <hr>

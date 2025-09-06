@@ -46,6 +46,9 @@ else:
         </ul>
     </nav>
 
+    <br><br>
+    <button onclick="history.back();">Back </button><br><br>
+
     <form method="post">
         <label for="username">Username:</label><br>
         <input type="text" maxlength="16" id="username" name="username" required><br>

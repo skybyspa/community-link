@@ -75,6 +75,9 @@ else:
     </nav>
 
     <br><br>
+    <button onclick="history.back();">Back </button>
+
+    <br><br>
 
     <form method="post" enctype="multipart/form-data">
         <label for="name">Full Name:</label><br>

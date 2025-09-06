@@ -67,7 +67,7 @@ $row = $volun_stmt->fetchObject();
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Update User</title>
+    <title>Update Volunteer</title>
 </head>
 <body>
 <h1>Update Volunteer (<?= $row->full_name ?>)</h1>

@@ -1,0 +1,64 @@
+<?php
+session_start();
+require_once("connection.php");
+global $dbh;
+
+if (isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!empty($_POST['username']) && !empty($_POST['password'])) {
+
+        $stmt = $dbh->prepare(
+            "SELECT `user_id` FROM `users` WHERE `username` = ? AND `password` = ?"
+        );
+        if ($stmt->execute([
+                $_POST['username'],
+                hash('sha256', $_POST['password'])
+            ]) && $stmt->rowCount() > 0) {
+
+            $row = $stmt->fetchObject();
+            $_SESSION['user_id']  = $row->user_id;
+
+
+            header("Location: index.php");
+            exit;
+
+        } else {
+            echo "<h3>Either username or password is incorrect!</h3>";
+        }
+    } else{
+        echo "Username and password is required!";
+    }
+}
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="authentication">
+<h1>Login</h1>
+
+
+
+<form method="post">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username"/>
+    <br>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password"/>
+    <br>
+    <br>
+    <input type="submit" value="Login"/>
+</form>
+
+<p>
+    <a href="register.php">Or, register a new account</a>
+</p>
+</body>
+</html>
