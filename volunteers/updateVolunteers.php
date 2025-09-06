@@ -12,6 +12,7 @@ $filename = null;
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     try {
+        $dbh->beginTransaction();
         $profilePicturePath = null;
 
         // Handle file upload if provided
@@ -52,8 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             ':status' => isset($_POST['status']) ? 1 : 0,
             ':volunteer_id' => $volunteer_id
         ]);
+        $dbh->commit();
         header('Location: volunteers.php');
+        exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 }

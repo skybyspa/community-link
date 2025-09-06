@@ -5,7 +5,7 @@ require_once("../authentication.php");
 // If the user has completed the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
     try {
-
+        $dbh->beginTransaction();
         $profilePicturePath = null;
         $filename = null;
 
@@ -47,9 +47,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
             'status' => isset($_POST['status']) ? 'inactive' : 'active'
         ]);
 
+        $dbh->commit();
         // And send the user back to where we were
         header('Location: volunteers.php');
+        exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 else:
@@ -71,6 +74,7 @@ else:
             <li><a href="../organisations/organisations.php">Organisations</a></li>
             <li><a href="../users/users.php">Users</a></li>
             <li><a href="../contact_us.php">Contact Us</a></li>
+            <li><a href="../logout.php">Logout</a></li>
         </ul>
     </nav>
 

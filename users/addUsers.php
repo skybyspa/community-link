@@ -4,25 +4,32 @@ require_once("../authentication.php");
 
 // If the user has completed the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
-    try {
-
-        // Add new volunteer
-        $query = "INSERT INTO `users`
+    // Add new volunteer
+    $query = "INSERT INTO `users`
             (`username`, password) VALUES 
             (:username, :password)";
-        $stmt = $dbh->prepare($query);
+    $stmt = $dbh->prepare($query);
 
+    // Start transaction
+    $dbh->beginTransaction();
+
+    try {
         // Execute the query
         $stmt->execute([
             'username' => $_POST['username'],
             'password' => $_POST['password'],
         ]);
+        $dbh->commit();
 
-        // And send the user back to where we were
+        // And send the user back
         header('Location: users.php');
-    } catch (PDOException $e) {
+        exit;
+    }
+    catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
+
 else:
     ?>
 
@@ -43,6 +50,7 @@ else:
             <li><a href="../organisations/organisations.php">Organisations</a></li>
             <li><a href="users.php">Users</a></li>
             <li><a href="../contact_us.php">Contact Us</a></li>
+            <li><a href="../logout.php">Logout</a></li>
         </ul>
     </nav>
 

@@ -33,6 +33,7 @@ $org_stmt->execute();
         <li><a href="organisations.php">Organisations</a></li>
         <li><a href="../users/users.php">Users</a></li>
         <li><a href="../contact_us.php">Contact Us</a></li>
+        <li><a href="../logout.php">Logout</a></li>
     </ul>
 </nav>
 

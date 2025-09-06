@@ -38,6 +38,7 @@ $event = $event_stmt->fetch(PDO::FETCH_ASSOC);
         <li><a href="../organisations/organisations.php">Organisations</a></li>
         <li><a href="../users/users.php">Users</a></li>
         <li><a href="../contact_us.php">Contact Us</a></li>
+        <li><a href="../logout.php">Logout</a></li>
     </ul>
 </nav>
 

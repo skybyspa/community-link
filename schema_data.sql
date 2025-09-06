@@ -121,21 +121,43 @@ VALUES
     ('Sunrise Walkathon', 'Coastal Walk, Gold Coast', 'Morning walk fundraiser.', '2025-11-20', 11),
     ('Ocean Cleanup Dive', 'Great Barrier Reef', 'Underwater cleanup activity.', '2025-11-25', 12);
 
--- Users
-INSERT INTO users (username, password)
-VALUES
-    ('amy_w', 'password123'),
-    ('liam_b', 'hunter2'),
-    ('sophia_n', 's0ph!aPass'),
-    ('chloe_s', 'chloeSecure'),
-    ('emma_j', 'emmaPass!'),
-    ('liam_w', 'liamPW2025'),
-    ('olivia_b', 'oliviaSecure'),
-    ('noah_j', 'noahStrong'),
-    ('ava_g', 'avaPass#1'),
-    ('isabella_l', 'isaSafe2025'),
-    ('mason_c', 'masonPW@123'),
-    ('volunteer_admin', 'superSecure!');
+-- Users (password comes pre-hashed)
+INSERT INTO users (username, password) VALUES
+-- password: password123
+('amy_w', 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f'),
+
+-- password: hunter2
+('liam_b', 'f52fbd32b2b3b86ff88ef6c490628285f482af15ddcb29541f94bcf526a3f6c7'),
+
+-- password: s0ph!aPass
+('sophia_n', 'de3218f94cefd67edb569c9f1b2dbf1632c3d421193537d9cc788e505757f52b'),
+
+-- password: chloeSecure
+('chloe_s', '98e462a8ef7e8a574f3eea9c06a4c106e8a9437eb6365f4157ab02b8ecf8d146'),
+
+-- password: emmaPass!
+('emma_j', 'effb733c441e6af11dd26ec18954a356992cbf35305d6c90f2f9ab4d91b166f1'),
+
+-- password: liamPW2025
+('liam_w', 'd27e1e34db2b6939d0f1c92c60a19a20829a1e069405eeb9f123eedcdebb208a'),
+
+-- password: oliviaSecure
+('olivia_b', '4ec75d65e1eb2759c4c28ee924c85b0ecacbcdfc108d41ef573e66398b836d5f'),
+
+-- password: noahStrong
+('noah_j', 'fd2c7fa0dc1e8c71e91a57359f650b77ee9c8b3c7982d8d85d7b2bdf01fcb29f'),
+
+-- password: avaPass#1
+('ava_g', 'b64b3b8c5df4ef05375cd20269ac4704796d4935c5d7a9c358141a373e58b063'),
+
+-- password: isaSafe2025
+('isabella_l', 'd00c11b7db63d2c8fcb430e5052588c588f235c05d6f064be9e5ef891bcf1e56'),
+
+-- password: masonPW@123
+('mason_c', '19007d842b3c49f93a859a50785040b82c6e94d462df2f7ae48ad3fc5f5a565c'),
+
+-- password: superSecure!
+('volunteer_admin', '05d0c2f86ff007a06591cfedffdecc2cc2b24ef2228e91a09efae6ce238df0e8');
 
 -- Volunteer_Event
 INSERT INTO volunteer_event (volunteer_id, event_id)

@@ -1,4 +1,8 @@
 <?php
+/**
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
 ob_start();
 global $dbh;
 require_once("authentication.php");

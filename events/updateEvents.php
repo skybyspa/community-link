@@ -19,19 +19,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $stmt = $dbh->prepare($query);
 
-    $array = [
-        ':title' => $_POST['title'],
-        ':date' => $_POST['date'],
-        ':location' => $_POST['location'],
-        ':description' => $_POST['description'],
-        ':org_id' => $_POST['org_id'],
-        'event_id' => $event_id
-    ];
-    if ($stmt->execute($array)){
+    $dbh->beginTransaction();
+
+    try {
+        $array = [
+            ':title' => $_POST['title'],
+            ':date' => $_POST['date'],
+            ':location' => $_POST['location'],
+            ':description' => $_POST['description'],
+            ':org_id' => $_POST['org_id'],
+            'event_id' => $event_id
+        ];
+        $stmt->execute($array);
+        $dbh->commit();
         echo "<h2>Update success</h2>";
         header('Location: events.php');
-    } else {
-        echo "<h2>Update failed</h2>";
+        exit;
+    } catch (PDOException $e) {
+        $dbh->rollBack();
+        displayPDOError($e);
     }
 }
 $event_stmt = $dbh->prepare("SELECT * FROM events WHERE event_id = :event_id");

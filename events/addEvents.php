@@ -4,25 +4,29 @@ require_once("../authentication.php");
 
 // If the user has submitted the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
+    // Add new event
+    $query = "INSERT INTO `events` 
+              (title, location, description, date, org_id) 
+              VALUES (:title, :location, :description, :date, :org_id);";
+    $stmt = $dbh->prepare($query);
+
+    $dbh->beginTransaction();
+
     try {
 
-        // Add new event
-        $query = "INSERT INTO `events` 
-                  (title, location, description, date, org_id) 
-                  VALUES (:title, :location, :description, :date, :org_id);";
-        $stmt = $dbh->prepare($query);
-
-        $stmt->execute([
-            'title' => $_POST['title'],
-            'location' => $_POST['location'],
-            'description' => $_POST['description'],
-            'date' => $_POST['date'],
-            'org_id' => $_POST['org_id']
-        ]);
-
+    $stmt->execute([
+        'title' => $_POST['title'],
+        'location' => $_POST['location'],
+        'description' => $_POST['description'],
+        'date' => $_POST['date'],
+        'org_id' => $_POST['org_id']
+    ]);
+        $dbh->commit();
         // Redirect back to events list
         header('Location: events.php');
+        exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 
@@ -46,6 +50,7 @@ else:
             <li><a href="../organisations/organisations.php">Organisations</a></li>
             <li><a href="../users/users.php">Users</a></li>
             <li><a href="../contact_us.php">Contact Us</a></li>
+            <li><a href="../logout.php">Logout</a></li>
         </ul>
     </nav>
 

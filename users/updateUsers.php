@@ -9,28 +9,31 @@ if (empty($_GET['user_id'])) {
 
 // If the user has completed the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
-    try {
-        // Update the record based on the form received
-        $query = "UPDATE `users` SET 
-                  `username` = :username, 
-                  `password` = :password
-                  WHERE `user_id` = :user_id";
-        $stmt = $dbh->prepare($query);
+    // Update the record based on the form received
+    $query = "UPDATE `users` SET 
+              `username` = :username, 
+              `password` = :password
+              WHERE `user_id` = :user_id";
+    $stmt = $dbh->prepare($query);
 
-        // Hash the password before storing
-        $hashed_password = hash('sha256', $_POST['password']);
+    // Hash the password before storing
+    $hashed_password = hash('sha256', $_POST['password']);
 
-        // Execute the query
+    // Start the transaction
+    $dbh->beginTransaction();
+
+
+    try {// Execute the query
         $stmt->execute([
             'username' => $_POST['username'],
             'password' => $hashed_password,
             'user_id' => $_GET['user_id']
         ]);
-
-        // And send the user back to where we were
+        $dbh->commit();
         header('Location: users.php');
         exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 

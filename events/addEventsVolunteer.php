@@ -11,6 +11,7 @@ $event_id = (int)$_GET['event_id'];
 // If form submitted
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     try {
+        $dbh->beginTransaction();
         // First, remove all existing assignments for this event
         $deleteStmt = $dbh->prepare("DELETE FROM volunteer_event WHERE event_id = :event_id");
         $deleteStmt->execute(['event_id' => $event_id]);
@@ -25,10 +26,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 ]);
             }
         }
-
+        $dbh->commit();
         header("Location: events.php");
         exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 }
@@ -65,6 +67,7 @@ $assigned = $assignedStmt->fetchAll(PDO::FETCH_COLUMN);
         <li><a href="../organisations/organisations.php">Organisations</a></li>
         <li><a href="../users/users.php">Users</a></li>
         <li><a href="../contact_us.php">Contact Us</a></li>
+        <li><a href="../logout.php">Logout</a></li>
     </ul>
 </nav>
 

@@ -4,25 +4,27 @@ require_once("../authentication.php");
 
 // If the user has completed the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
+    // Add new volunteer
+    $query = "INSERT INTO `organisations`
+        (org_name, contact_name, contact_email, contact_phone) VALUES 
+        (:org_name, :contact_name, :contact_email, :contact_phone)";
+    $stmt = $dbh->prepare($query);
+
+    $dbh->beginTransaction();
     try {
-
-        // Add new volunteer
-        $query = "INSERT INTO `organisations`
-            (org_name, contact_name, contact_email, contact_phone) VALUES 
-            (:org_name, :contact_name, :contact_email, :contact_phone)";
-        $stmt = $dbh->prepare($query);
-
-        // Execute the query
-        $stmt->execute([
-            'org_name' => $_POST['org_name'],
-            'contact_name' => $_POST['contact_name'],
-            'contact_email' => $_POST['contact_email'],
-            'contact_phone' => $_POST['contact_phone']
-        ]);
-
-        // And send the user back to where we were
-        header('Location: organisations.php');
+    // Execute the query
+    $stmt->execute([
+        'org_name' => $_POST['org_name'],
+        'contact_name' => $_POST['contact_name'],
+        'contact_email' => $_POST['contact_email'],
+        'contact_phone' => $_POST['contact_phone']
+    ]);
+    $dbh->commit();
+    // And send the user back to where we were
+    header('Location: organisations.php');
+    exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 else:
@@ -45,6 +47,7 @@ else:
             <li><a href="organisations.php">Organisations</a></li>
             <li><a href="../users/users.php">Users</a></li>
             <li><a href="../contact_us.php">Contact Us</a></li>
+            <li><a href="../logout.php">Logout</a></li>
         </ul>
     </nav>
 

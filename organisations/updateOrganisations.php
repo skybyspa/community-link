@@ -9,7 +9,6 @@ if (empty($_GET['org_id'])) {
 
 // If the user has completed the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
-    try {
         // Update the record based on the form received
         $query = "UPDATE `organisations` SET 
                   `org_name` = :org_name,
@@ -19,6 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
                   WHERE `org_id` = :org_id";
         $stmt = $dbh->prepare($query);
 
+        $dbh->beginTransaction();
+
+        try {
         // Execute the query
         $stmt->execute([
             'org_name' => $_POST['org_name'],
@@ -28,10 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
             'org_id' => $_GET['org_id']
         ]);
 
+        $dbh->commit();
         // Redirect back to organisations listing
         header('Location: organisations.php');
         exit;
     } catch (PDOException $e) {
+        $dbh->rollBack();
         displayPDOError($e);
     }
 
