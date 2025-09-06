@@ -50,7 +50,14 @@ CREATE TABLE volunteer_event (
                                  PRIMARY KEY (volunteer_id, event_id)
 );
 
-
+CREATE TABLE messages (
+                                  message_id           INT AUTO_INCREMENT PRIMARY KEY,
+                                  full_name    VARCHAR(100) NOT NULL ,
+                                  email        VARCHAR(255) NOT NULL,
+                                  phone        VARCHAR(50) NOT NULL ,
+                                  message      TEXT         NOT NULL,
+                                  replied      ENUM('unreplied', 'replied')   NOT NULL DEFAULT 'unreplied'
+);
 
 -- Foreign keys
 ALTER TABLE events

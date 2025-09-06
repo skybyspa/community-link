@@ -42,16 +42,57 @@ require_once("connection.php");
 <p>Mon - Fri (9am to 4pm)</p>
 <br>
 <?php
-// The message
-$msg = "Hello world!\nHello from PHP mail() in FIT2104 Lecture!";
+if ($_SERVER['REQUEST_METHOD'] == 'POST'):
+    try {
+        // Add new message based on the form received
+        $query = "INSERT INTO `messages`
+                (`full_name`, `email`, `phone`, `message`) VALUES 
+                (:full_name,  :email,  :phone,  :message)";
+        $stmt = $dbh->prepare($query);
 
-// Send email
-$mail = mail(
-    "",
-    "Subject of Hello World email",
-    $msg
-);
+        // Execute the query
+        $stmt->execute([
+            'full_name' => $_POST['full_name'],
+            'email' => $_POST['email'],
+            'phone' => $_POST['phone'],
+            'message' => $_POST['message'],
+        ]);
+
+        $msg = "Message from: ". $_POST['full_name']."(".$_POST['email'].")"."\nPhone number: ".$_POST['phone']."\nContent: ".$_POST['message'];
+        $mail = mail(
+            "amy.tan@communitylink.com",
+            "Subject of CommunityLink email",
+            $msg
+        );
+
+        echo "Message sent!";
+    } catch (PDOException $e) {
+        displayPDOError($e);
+}
+endif;
 ?>
+
+
+<h1>Enter you contact information and send message to admin if you have any questions</h1>
+
+<form method="post">
+    <label for="full_name">FullName:</label><br>
+    <input type="text" maxlength="128" id="full_name" name="full_name" required><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email"  id="email" name="email" required><br>
+
+    <label for="phone">Phone:</label><br>
+    <input type="text" maxlength="20" id="phone" name="phone" required><br>
+
+    <label for="message">Message:</label><br>
+    <textarea maxlength="65535" id="message" name="message" cols="60" rows="10" required></textarea>
+
+    <br>
+
+    <input type="submit" value="Send">
+</form>
+
 
 </body>
 <footer>
