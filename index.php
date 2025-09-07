@@ -4,8 +4,9 @@
  * This is in accordance with ED Post #120
  */
 ob_start();
+session_start();
 global $dbh;
-require_once("authentication.php");
+require_once("connection.php");
 
 ?>
 <!doctype html>
@@ -22,20 +23,28 @@ require_once("authentication.php");
     </style>
 </head>
 <body>
-<?php if (isset($_SESSION['user_id'])): ?>
-    <h1>Community Link</h1>
+<?php //if (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'){
+//    <h1>Community Link</h1>
+//
+//    <nav>
+//        <ul>
+//            <li><a href="index.php">Home</a></li>
+//            <li><a href="./events/events.php">Events</a></li>
+//            <li><a href="./volunteers/volunteers.php">Volunteers</a></li>
+//            <li><a href="./organisations/organisations.php">Organisations</a></li>
+//            <li><a href="./users/users.php">Users</a></li>
+//            <li><a href="contact_us.php">Contact Us</a></li>
+//            <li><a href="logout.php">Logout</a></li>
+//        </ul>
+//    </nav>
+//
+//
+//} else{
+//
+//
+//
+//}?>
 
-    <nav>
-        <ul>
-            <li><a href="index.php">Home</a></li>
-            <li><a href="./events/events.php">Events</a></li>
-            <li><a href="./volunteers/volunteers.php">Volunteers</a></li>
-            <li><a href="./organisations/organisations.php">Organisations</a></li>
-            <li><a href="./users/users.php">Users</a></li>
-            <li><a href="contact_us.php">Contact Us</a></li>
-            <li><a href="logout.php">Logout</a></li>
-        </ul>
-    </nav>
 
 <br>
 <p><b>Who We Are</b></p>
@@ -71,5 +80,5 @@ require_once("authentication.php");
     </ul>
 </footer>
 </html>
-<?php endif; ?>
+<?php //endif; ?>
 

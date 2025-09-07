@@ -26,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $row = $stmt->fetchObject();
             $_SESSION['user_id']  = $row->user_id;
+            $_SESSION['role']  = $row->role;
 
 
             header("Location: /ass_3/index.php");
@@ -63,7 +64,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </form>
 
 <p>
-    <a href="register.php">Or, register a new account</a>
+    <a href="register.php">Or, register a new account</a><br>
+    <a href="register_as_volunteer.php">Or, register as a volunteer</a>
 
 </p>
 </body>
