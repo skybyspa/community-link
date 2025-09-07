@@ -1,4 +1,14 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
+<?php
 global $dbh;
 require_once("../authentication.php");
 
@@ -6,6 +16,7 @@ if (empty($_GET['volunteer_id'])) {
     header('Location: volunteers.php');
 }
 
+// Get volunteer with the id
 $volunteer_id = $_GET['volunteer_id'];
 $fileDestination = __DIR__ . '/../volunteers_profiles/';
 $filename = null;
@@ -44,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                       status = :status
                   WHERE volunteer_id = :volunteer_id";
         $stmt = $dbh->prepare($query);
+        // execute query
         $stmt ->execute([
             ':full_name' => $_POST['fullName'],
             ':email' => $_POST['email'],
@@ -53,17 +65,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             ':status' => isset($_POST['status']) ? 1 : 0,
             ':volunteer_id' => $volunteer_id
         ]);
+        // commit if success
         $dbh->commit();
         header('Location: volunteers.php');
         exit;
     } catch (PDOException $e) {
+        // rollback if fail
         $dbh->rollBack();
         displayPDOError($e);
     }
 }
+// Get all attributes of the volunteer to be used below
 $volun_stmt = $dbh->prepare("SELECT * FROM volunteers WHERE volunteer_id = :volunteer_id");
 $volun_stmt->execute(['volunteer_id' => $volunteer_id]);
-
 $row = $volun_stmt->fetchObject();
 ?>
 

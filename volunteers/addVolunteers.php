@@ -1,4 +1,14 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
+<?php
 global $dbh;
 require_once("../authentication.php");
 
@@ -46,12 +56,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
             'profile_picture' => $profilePicturePath,
             'status' => isset($_POST['status']) ? 'inactive' : 'active'
         ]);
-
+        // Commit if successful
         $dbh->commit();
         // And send the user back to where we were
         header('Location: volunteers.php');
         exit;
     } catch (PDOException $e) {
+        // Rollback if unsuccessful
         $dbh->rollBack();
         displayPDOError($e);
     }

@@ -1,16 +1,22 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ */
+?>
+
+<?php
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
-// Get project root relative to DOCUMENT_ROOT
-
-//require_once(__DIR__ . "/connection.php");
 require_once("connection.php");
 
 global $dbh;
 
 
 if (empty($_SESSION['user_id'])) {
+    # specify path
     header("Location: /ass_3/login.php");
     exit;
 }

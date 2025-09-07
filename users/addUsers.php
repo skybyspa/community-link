@@ -1,4 +1,14 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
+<?php
 global $dbh;
 require_once("../authentication.php");
 
@@ -26,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
         exit;
     }
     catch (PDOException $e) {
+        // rollback if fail
         $dbh->rollBack();
         displayPDOError($e);
     }

@@ -1,5 +1,14 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ */
+?>
+
+<?php
 global $dbh;
+// public facing contact us
 require_once("connection.php");
 
 ?>
@@ -33,6 +42,7 @@ require_once("connection.php");
 </nav>
 
 <br><br>
+// return to previous page
 <button onclick="history.back();">Back </button>
 <br><br>
 

@@ -1,4 +1,14 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
+<?php
 global $dbh;
 require_once("../authentication.php");
 
@@ -12,7 +22,7 @@ $event_id = (int)$_GET['event_id'];
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     try {
         $dbh->beginTransaction();
-        // First, remove all existing assignments for this event
+        // Remove all existing assignments for this event
         $deleteStmt = $dbh->prepare("DELETE FROM volunteer_event WHERE event_id = :event_id");
         $deleteStmt->execute(['event_id' => $event_id]);
 

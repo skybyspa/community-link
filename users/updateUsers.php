@@ -1,8 +1,18 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
+<?php
 global $dbh;
 require_once("../authentication.php");
 
-// Test if user_id has been provided. If not, take user back to the listing page
+// Test if user_id has been provided. Othewise, take user back to users.php
 if (empty($_GET['user_id'])) {
     header('Location: users.php');
 }
@@ -19,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
     // Hash the password before storing
     $hashed_password = hash('sha256', $_POST['password']);
 
-    // Start the transaction
+    // Start transaction
     $dbh->beginTransaction();
 
 
@@ -29,16 +39,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
             'password' => $hashed_password,
             'user_id' => $_GET['user_id']
         ]);
+        // commit if success
         $dbh->commit();
         header('Location: users.php');
         exit;
     } catch (PDOException $e) {
+        // rollback if fail
         $dbh->rollBack();
         displayPDOError($e);
     }
 
 else:
-    // Otherwise read the record from database with ID and prefill the form
+    // Otherwise read the record from database with that user ID
     $stmt = $dbh->prepare("SELECT * FROM `users` WHERE `user_id` = :user_id");
     $stmt->execute(['user_id' => $_GET['user_id']]);
 
@@ -86,7 +98,7 @@ else:
         </footer>
         </html>
     <?php else:
-        // If the record is not found, send user back to listing page (invalid ID)
+        // If the id not found, send user back to users.php
         header('Location: users.php');
         exit;
     endif;

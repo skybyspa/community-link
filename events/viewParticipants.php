@@ -1,3 +1,13 @@
+<?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
 <html lang="en_AU">
 <head>
     <title>Event Volunteers</title>
@@ -38,6 +48,7 @@ $stmt = $dbh->prepare($query);
 <?php if ($stmt->execute() && $stmt->rowCount() > 0): ?>
 
     <form>
+        <!-- drop down list -->
         <label for="event">Select An Event:</label>
         <select name="event_id" id="event" required>
             <option value="">== Please select an event ==</option>

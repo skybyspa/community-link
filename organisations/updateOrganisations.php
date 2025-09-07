@@ -1,8 +1,18 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
+ * This is in accordance with ED Post #120
+ */
+?>
+
+<?php
 global $dbh;
 require_once("../authentication.php");
 
-// Test if org_id has been provided. If not, take user back to the listing page
+// Check if org_id has been provided. If not, take user back
 if (empty($_GET['org_id'])) {
     header('Location: organisations.php');
 }
@@ -31,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
         ]);
 
         $dbh->commit();
-        // Redirect back to organisations listing
+        // Redirect back
         header('Location: organisations.php');
         exit;
     } catch (PDOException $e) {
@@ -40,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
     }
 
 else:
-    // Otherwise read the record from database with ID and prefill the form
+    // Otherwise read the record from database with that org id
     $stmt = $dbh->prepare("SELECT * FROM `organisations` WHERE `org_id` = :org_id");
     $stmt->execute(['org_id' => $_GET['org_id']]);
 
@@ -92,7 +102,7 @@ else:
         </footer>
         </html>
     <?php else:
-        // If the record is not found, redirect back to organisations listing
+        // If record not found, redirect back to organisations.php
         header('Location: organisations.php');
         exit;
     endif;

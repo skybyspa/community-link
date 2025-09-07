@@ -14,3 +14,4 @@
     User interface(HTML,CSS,JS),
 - Aesthetics
     Using Bootstrap or Select2
+- Home page + page for each table
