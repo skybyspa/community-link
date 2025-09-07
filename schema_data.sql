@@ -143,7 +143,7 @@ VALUES
 -- Users (password comes pre-hashed)
 INSERT INTO users (username, password, role) VALUES
 -- password: password123
-('amy_w', 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f', 'volunteer'),
+('amy_w', 'password123', 'volunteer'),
 
 -- password: hunter2
 ('liam_b', 'f52fbd32b2b3b86ff88ef6c490628285f482af15ddcb29541f94bcf526a3f6c7', 'volunteer'),
@@ -195,3 +195,14 @@ VALUES
     (11, 10), -- Isabella → Mars Seminar
     (12, 12); -- Mason → Ocean Cleanup
 
+INSERT INTO messages (full_name, email, phone, message, replied)
+VALUES
+    (Amy Williams, Amy_Williams@gmail.com, 0412345678, 'Hi', 'Not replied'),
+    (James Williams, James_Williams@gmail.com, 0412345678, 'Hello', 'Not replied'),
+    (Alex Williams, Alex@gmail.com, 0412345678, 'How are you', 'Not replied'),
+    (Bob Williams, Bob@gmail.com, 0413445678, 'Hi', 'Not replied'),
+    (Jack Williams, Jack@gmail.com, 0412345678, 'Hello', 'Not replied'),
+    (Cindy Williams, Cindy@gmail.com, 0567345678, 'How are you', 'Not replied'),
+    (Steve Williams, Steve@gmail.com, 0412345678, 'All good', 'Not replied'),
+    (Ray Williams, Ray@gmail.com, 0412367878, 'Hi', 'Not replied'),
+    (Tom Williams, Tom@gmail.com, 0789345678, 'Hi', 'Not replied');
