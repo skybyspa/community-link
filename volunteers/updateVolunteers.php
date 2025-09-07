@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             ':phone' => $_POST['phone'],
             ':skills' => $_POST['skills'],
             ':profile_picture' => $filename,
-            ':status' => isset($_POST['status']) ? 1 : 0,
+            ':status' => $_POST['status'],
             ':volunteer_id' => $volunteer_id
         ]);
         $dbh->commit();
@@ -105,7 +105,8 @@ $row = $volun_stmt->fetchObject();
     <label for="profile-photo">Profile photo (JPG or PNG):</label><br>
     <input type="file" id="file" name="file" required><br><br>
 
-    <label><input type="checkbox" name="status"> Inactive</label><br>
+    <label><input type="radio" name="status" value="inactive" <?=$row->status=='inactive'?'checked':''?>> Inactive</label>
+    <label><input type="radio" name="status" value="active" <?=$row->status=='active'?'checked':''?>> Active</label>
 
     <br>
 
