@@ -147,14 +147,20 @@ $row = $volun_stmt->fetchObject();
         <input type="file" id="file" name="file" class="form-control">
     </div>
 
-    <div class="form-check mb-3">
-        <label><input type="radio" name="status" value="inactive" <?=$row->status=='inactive'?'checked':''?>> Inactive</label>
-        <label><input type="radio" name="status" value="active" <?=$row->status=='active'?'checked':''?>> Active</label>
-    </div>
-        
-    <div class="form-check mb-3">
-        <input type="checkbox" class="form-check-input" id="status" name="status" <?= $row->status ? 'checked' : '' ?>>
-        <label class="form-check-label" for="status">Inactive</label>
+    <div class="mb-3">
+        <label class="form-label d-block">Status:</label>
+
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="status_inactive" name="status" value="inactive"
+                <?= $row->status == 'inactive' ? 'checked' : '' ?>>
+            <label class="form-check-label" for="status_inactive">Inactive</label>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" type="radio" id="status_active" name="status" value="active"
+                <?= $row->status == 'active' ? 'checked' : '' ?>>
+            <label class="form-check-label" for="status_active">Active</label>
+        </div>
     </div>
 
     <button type="submit" class="btn btn-primary">Update</button>
