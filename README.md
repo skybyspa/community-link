@@ -3,6 +3,12 @@
 ## To access in browser
 - http://localhost/ass_3/
 
+## Connection information
+- $db_hostname = '127.0.0.1';
+- $db_username = 'commlink';
+- $db_password = 'commlinkp';
+- $db_name = 'commlink_system';
+
 ## Details of the author, with name, student ID#, and date of submission
 - Spa Mahapiyasilp (33728119). Submitted on 9/7/2025
 - Scott Ma (34300503). Submitted on 9/7/2025
