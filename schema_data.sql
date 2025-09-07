@@ -141,42 +141,42 @@ VALUES
     ('Ocean Cleanup Dive', 'Great Barrier Reef', 'Underwater cleanup activity.', '2025-11-25', 12);
 
 -- Users (password comes should not be hashed)
-INSERT INTO users (username, password, role) VALUES
+INSERT INTO users (username, password, role, volunteer_id) VALUES
 -- password: password123
-('amy_w', 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f', 'volunteer'),
+('amy_w', 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f', 'volunteer', 1),
 
 -- password: hunter2
-('liam_b', 'f52fbd32b2b3b86ff88ef6c490628285f482af15ddcb29541f94bcf526a3f6c7', 'volunteer'),
+('liam_b', 'f52fbd32b2b3b86ff88ef6c490628285f482af15ddcb29541f94bcf526a3f6c7', 'volunteer', 2),
 
 -- password: s0ph!aPass
-('sophia_n', '2226044238e00c60c89b8c6366e690b6a824ef57abf4d670893b8e2bf4725712', 'volunteer'),
+('sophia_n', '2226044238e00c60c89b8c6366e690b6a824ef57abf4d670893b8e2bf4725712', 'volunteer', 3),
 
 -- password: chloeSecure
-('chloe_s', 'e74382bad7345fd6fdce398941d8806b51112646a0b92f7ef28fd8cc61b34e15', 'volunteer'),
+('chloe_s', 'e74382bad7345fd6fdce398941d8806b51112646a0b92f7ef28fd8cc61b34e15', 'volunteer', 4),
 
 -- password: emmaPass!
-('emma_j', '06a8138846c1983977aa29ed0281f5a6939c8ec700ee783d0b0474cecff03eea', 'volunteer'),
+('emma_j', '06a8138846c1983977aa29ed0281f5a6939c8ec700ee783d0b0474cecff03eea', 'volunteer',5),
 
 -- password: liamPW2025
-('liam_w', '5331ca8fb7f470675c7b8fae875800f8650a1b2617e2b10f0c4794d3e638012e', 'volunteer'),
+('liam_w', '5331ca8fb7f470675c7b8fae875800f8650a1b2617e2b10f0c4794d3e638012e', 'volunteer', 6),
 
 -- password: oliviaSecure
-('olivia_b', 'f0f0ecf2604d699112cb205aab8dc2894745eead3ec29ed621ecf31c24c33152', 'volunteer'),
+('olivia_b', 'f0f0ecf2604d699112cb205aab8dc2894745eead3ec29ed621ecf31c24c33152', 'volunteer',7),
 
 -- password: noahStrong
-('noah_j', '0b871f09788f36b4e5a9d5799f79d2c7e1f52cd1cee08948c47a5c2991f88032', 'volunteer'),
+('noah_j', '0b871f09788f36b4e5a9d5799f79d2c7e1f52cd1cee08948c47a5c2991f88032', 'volunteer',8),
 
 -- password: avaPass#1
-('ava_g', '9ecab0769a95c82a9267f9d3f3aa647ea59b800f25a3f562769c37e7aebc73a9', 'volunteer'),
+('ava_g', '9ecab0769a95c82a9267f9d3f3aa647ea59b800f25a3f562769c37e7aebc73a9', 'volunteer',9),
 
 -- password: isaSafe2025
-('isabella_l', '5e768f1040cb2adcc89957c9d5d02f7cdf08060985d34fef0d66e48cfb635a99', 'volunteer'),
+('isabella_l', '5e768f1040cb2adcc89957c9d5d02f7cdf08060985d34fef0d66e48cfb635a99', 'volunteer',10),
 
 -- password: masonPW@123
-('mason_c', 'c05ba241351cbaab10fb477f43a7cbb1aa7f371a74bfdd9fc5a368b0c6858b9d', 'volunteer'),
+('mason_c', 'c05ba241351cbaab10fb477f43a7cbb1aa7f371a74bfdd9fc5a368b0c6858b9d', 'volunteer',11),
 
 -- password: superSecure!  (this one is admin)
-('volunteer_admin', '7b6a5780cc1e7a1c0a41e9bcc3ac72266871fbb03fd37c4df321892ed9d3b43b', 'admin');
+('volunteer_admin', '7b6a5780cc1e7a1c0a41e9bcc3ac72266871fbb03fd37c4df321892ed9d3b43b', 'admin',NULL);
 
 
 -- Volunteer_Event
