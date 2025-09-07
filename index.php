@@ -37,55 +37,22 @@ require_once("connection.php");
     <title>CommLink Home</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <style>
-        table, tr, th, td {
-        border: 1px black solid;
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 0.5rem;
+        }
+        th {
+            background-color: #f8f9fa;
         }
     </style>
 </head>
 <body class="container my-4">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
     <h5 class="mb-4">Community Link</h5>
-<body>
-
-<?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && $volunteer_information):?>
-    <table class="table">
-    <thead>
-    <tr>
-        <th scope="col">ID</th>
-        <th scope="col">Profile Picture</th>
-        <th scope="col">Full Name</th>
-        <th scope="col">Email</th>
-        <th scope="col">Phone</th>
-        <th scope="col">Skills</th>
-        <th scope="col">Status</th>
-    </tr>
-    </thead>
-    <tbody>
-
-    <tr>
-        <th scope="row"><?= $volunteer_information->volunteer_id ?></th>
-        <td><?php if (!empty($volunteer_information->profile_picture)): ?>
-                <img src="volunteers_profiles/<?php echo $volunteer_information->profile_picture; ?>" width="100">
-            <?php else: ?>
-                <img src="volunteers_profiles/default.png" width="100">
-            <?php endif; ?>
-        </td>
-        <td class="full-name"><?= $volunteer_information->full_name ?></td>
-        <td><?= $volunteer_information->email ?></td>
-        <td><?= $volunteer_information->phone ?></td>
-        <td><?=$volunteer_information->skills ?></td>
-        <td><?=$volunteer_information->status ?></td>
-
-    </tr>
-    </tbody>
-
-    </table>
-    <p><a href="logout.php">Logout</a></p>
-
-
-<?php elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'):?>
-
-   <h1>Community Link</h1>
 
     <nav class="navbar bg-body-tertiary">
         <ul class="nav nav-pills w-100">
@@ -99,8 +66,53 @@ require_once("connection.php");
         </ul>
     </nav>
     <br><br>
-    <h1>Bringing happiness and belonging</h1>
+    <h1>Bringing Happiness and Belonging</h1>
     <br><br>
+
+<?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && $volunteer_information):?>
+
+    <h2 class="mb-4">Your Profile</h2>
+    <div class="table-responsive bg-body-tertiary p-3 rounded">
+        <table class="table mb-0">
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Profile Picture</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Skills</th>
+                <th scope="col">Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <th scope="row"><?= $volunteer_information->volunteer_id ?></th>
+                <td>
+                    <?php if (!empty($volunteer_information->profile_picture)): ?>
+                        <img src="volunteers_profiles/<?= $volunteer_information->profile_picture ?>" width="100" alt="Profile Picture">
+                    <?php else: ?>
+                        <img src="volunteers_profiles/default.png" width="100" alt="Default Profile Picture">
+                    <?php endif; ?>
+                </td>
+                <td class="full-name"><?= $volunteer_information->full_name ?></td>
+                <td><?= $volunteer_information->email ?></td>
+                <td><?= $volunteer_information->phone ?></td>
+                <td><?= $volunteer_information->skills ?></td>
+                <td><?= $volunteer_information->status ?></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <br><br>
+
+<?php elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'):?>
+<?php else: ?>
+    <p class="mt-3">
+        <a href="login.php" class="link-secondary">Login with an existing account</a>
+    </p>
+    <br><br>
+<?php endif; ?>
     <!-- Who We Are -->
     <section class="mb-5">
         <h4>Who We Are</h4>
@@ -116,23 +128,6 @@ require_once("connection.php");
             </p>
         </blockquote>
     </section>
-<?php else: ?>
-    <p><a href="login.php">Login</a></p>
-    <p>no</p>
-
-<?php endif; ?>
-<br>
-<p><b>Who We Are</b></p>
-<blockquote>
-    At Commlink, we believe that stronger communities are built through connection,
-    compassion, and action. We bring together passionate volunteers and dedicated
-    partner organisations to create meaningful change across Victoria. From supporting
-    local food drives and environmental initiatives to providing hands-on help at community
-    events, Commlink is more than a platform—it’s a movement of people working side by side
-    to make a positive impact. Whether you’re lending your skills, your time, or your heart,
-    you’ll find a place with us to contribute and grow.
-</blockquote>
-<br>
 
     <!-- Why Volunteer -->
     <section class="mb-5">

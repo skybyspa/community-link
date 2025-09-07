@@ -22,7 +22,7 @@ if (empty($_SESSION['user_id'])) {
 }
 
 
-$user_stmt = $dbh->prepare("SELECT `user_id` FROM `users` WHERE `user_id` = ?");
+$user_stmt = $dbh->prepare("SELECT `user_id`, `role` FROM `users` WHERE `user_id` = ?");
 $user_stmt->execute([$_SESSION['user_id']]);
 
 if ($user_stmt->rowCount() == 0) {
@@ -31,3 +31,8 @@ if ($user_stmt->rowCount() == 0) {
     header("Location: /ass_3/login.php");
     exit;
 }
+
+$user = $user_stmt->fetch(PDO::FETCH_OBJ);
+
+// store role in session for later use
+$_SESSION['role'] = $user->role;

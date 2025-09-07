@@ -52,16 +52,10 @@ require_once("connection.php");
 <br><br>
 <h1>Contact Us</h1>
 <br><br>
-<button onclick="history.back();" class="btn btn-secondary">Back </button>
-<br><br>
 
-<div class="mb-5">
+<div class>
     <h2>Email</h2>
     <p class="mb-4">hello@commlink.org.au</p>
-<br>
-<h2>Email</h2>
-<p>hello@commlink.org.au</p>
-<br>
 
     <h2>Phone</h2>
     <p class="mb-4">(+61) 44 123 1999</p>
@@ -104,27 +98,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
 endif;
 ?>
 
+<h2>Leave Us A Message</h2>
 
-<h1>Enter you contact information and send message to admin if you have any questions</h1>
+<form method="post" class="bg-body-tertiary p-4 rounded">
+    <div class="mb-3">
+        <label for="full_name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="full_name" name="full_name" maxlength="128" required>
+    </div>
 
-<form method="post">
-    <label for="full_name">FullName:</label><br>
-    <input type="text" maxlength="128" id="full_name" name="full_name" required><br>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+    </div>
 
-    <label for="email">Email:</label><br>
-    <input type="email"  id="email" name="email" required><br>
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input type="text" class="form-control" id="phone" name="phone" maxlength="20" required>
+    </div>
 
-    <label for="phone">Phone:</label><br>
-    <input type="text" maxlength="20" id="phone" name="phone" required><br>
+    <div class="mb-3">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" name="message" cols="60" rows="10" maxlength="65535" required></textarea>
+    </div>
 
-    <label for="message">Message:</label><br>
-    <textarea maxlength="65535" id="message" name="message" cols="60" rows="10" required></textarea>
-
-    <br>
-
-    <input type="submit" value="Send">
-</form
-
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>
+<br><br>
 </body>
 <footer class="text-center mt-5 pt-3 border-top">
     <ul class="list-inline">

@@ -73,11 +73,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <button type="submit" class="btn btn-primary">Login</button>
 </form>
 
-<p>
-    <a href="register.php">Register new account</a><br>
-    <a href="register_as_volunteer.php">Register as volunteer</a>
+    <p class="mt-3">
+        <a href="register.php" class="link-secondary">Register as admin</a>
+    </p>
+    <p class="mt-3">
+        <a href="register_as_volunteer.php" class="link-secondary">Register as volunteer</a>
+    </p>
 
-</p>
 <br><br>
 </body>
 <footer class="text-center mt-5 pt-3 border-top">

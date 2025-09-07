@@ -12,6 +12,13 @@
 global $dbh;
 require_once("../authentication.php");
 
+// Only allow admins
+if ($_SESSION['role'] !== 'admin') {
+    // Redirect back to index page
+    header("Location: ../index.php");
+    exit;
+}
+
 if (empty($_GET['volunteer_id'])) {
     header('Location: volunteers.php');
 }

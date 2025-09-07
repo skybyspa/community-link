@@ -13,6 +13,12 @@
 global $dbh;
 require_once("../authentication.php");
 
+// Only allow admins
+if ($_SESSION['role'] !== 'admin') {
+    // Redirect back to index page
+    header("Location: ../index.php");
+    exit;
+}
 
 $org_stmt = $dbh->prepare("SELECT * FROM `organisations`");
 $org_stmt->execute();

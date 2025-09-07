@@ -12,6 +12,13 @@
 global $dbh;
 require_once("../authentication.php");
 
+// Only allow admins
+if ($_SESSION['role'] !== 'admin') {
+    // Redirect back to index page
+    header("Location: ../index.php");
+    exit;
+}
+
 // Check if org_id has been provided. If not, take user back
 if (empty($_GET['org_id'])) {
     header('Location: organisations.php');

@@ -8,12 +8,12 @@ DROP TABLE IF EXISTS messages;
 
 -- Organisations table
 CREATE TABLE organisations (
-                            -- Assumptions: The org id is a surrogate key, not an external identifier
-                              org_id INT AUTO_INCREMENT PRIMARY KEY,
-                              org_name VARCHAR(100) NOT NULL,
-                              contact_name VARCHAR(100),
-                              contact_email VARCHAR(100),
-                              contact_phone VARCHAR(20)
+    -- Assumptions: The org id is a surrogate key, not an external identifier
+                               org_id INT AUTO_INCREMENT PRIMARY KEY,
+                               org_name VARCHAR(100) NOT NULL,
+                               contact_name VARCHAR(100),
+                               contact_email VARCHAR(100),
+                               contact_phone VARCHAR(20)
 );
 
 -- Volunteers table

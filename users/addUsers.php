@@ -12,6 +12,13 @@
 global $dbh;
 require_once("../authentication.php");
 
+// Only allow admins
+if ($_SESSION['role'] !== 'admin') {
+    // Redirect back to index page
+    header("Location: ../index.php");
+    exit;
+}
+
 // If the user has completed the form:
 if ($_SERVER['REQUEST_METHOD'] == 'POST'):
     // Add new volunteer
