@@ -1,4 +1,12 @@
 <?php
+/**
+ * @author Spa, Scott
+ * @version 1.0
+ * @since 2025-07
+ */
+?>
+
+<?php
 $db_hostname = '127.0.0.1';
 $db_username = 'commlink';
 $db_password = 'commlinkp';
