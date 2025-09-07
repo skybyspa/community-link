@@ -65,47 +65,54 @@ $assigned = $assignedStmt->fetchAll(PDO::FETCH_COLUMN);
 <head>
     <meta charset="utf-8">
     <title>Assign Volunteers to Event</title>
-</head>
-<body>
-<h1>Assign Volunteers to: <?= $event['title'] ?></h1>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
 
-<nav>
-    <ul>
-        <li><a href="../index.php">Home</a></li>
-        <li><a href="events.php">Events</a></li>
-        <li><a href="../volunteers/volunteers.php">Volunteers</a></li>
-        <li><a href="../organisations/organisations.php">Organisations</a></li>
-        <li><a href="../users/users.php">Users</a></li>
-        <li><a href="../contact_us.php">Contact Us</a></li>
-        <li><a href="../logout.php">Logout</a></li>
+</head>
+<body class="container my-4">
+<h1 class="mb-4">Assign Volunteers to: <?= $event['title'] ?></h1>
+
+<nav class="navbar bg-body-tertiary">
+    <ul class="nav nav-pills w-100">
+        <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.php">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="../volunteers/volunteers.php">Volunteers</a></li>
+        <li class="nav-item"><a class="nav-link" href="../organisations/organisations.php">Organisations</a></li>
+        <li class="nav-item"><a class="nav-link" href="../users/users.php">Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="../contact_us.php">Contact Us</a></li>
+        <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
     </ul>
 </nav>
 
 <br><br>
-<button onclick="history.back();">Back </button><br><br>
+<button onclick="history.back();" class="btn btn-secondary">Back </button><br><br>
 
-<form method="post">
+<form method="post" class="bg-body-tertiary p-4 rounded">
     <fieldset>
-        <legend>Select Volunteers</legend>
+        <legend class="h5 mb-3">Select Volunteers</legend>
         <?php while ($vol = $volStmt->fetchObject()): ?>
-            <label>
-                <input type="checkbox" name="volunteers[]" value="<?= $vol->volunteer_id ?>"
-                    <?= in_array($vol->volunteer_id, $assigned) ? "checked" : "" ?>>
-                <?= htmlspecialchars($vol->full_name) ?>
-            </label><br>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" name="volunteers[]"
+                       value="<?= $vol->volunteer_id ?>"
+                    <?= in_array($vol->volunteer_id, $assigned) ? "checked" : "" ?>
+                       id="vol_<?= $vol->volunteer_id ?>">
+                <label class="form-check-label" for="vol_<?= $vol->volunteer_id ?>">
+                    <?= htmlspecialchars($vol->full_name) ?>
+                </label>
+            </div>
         <?php endwhile; ?>
     </fieldset>
-    <br>
-    <input type="submit" value="Save">
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
 </form>
+
+<br><br>
 </body>
-<footer>
-    <hr>
-    <ul>
-        <li>CommunityLink</li>
-        <li>© Copyright 2025</li>
-        <li><a href="../contact_us.php">Contact Us</a></li>
-        <li>Powered By: Spa M. & Scott W.</li>
+<footer class="text-center mt-5 pt-3 border-top">
+    <ul class="list-inline">
+        <li class="list-inline"> CommunityLink</li>
+        <li class="list-inline">© Copyright 2025</li>
+        <li class="list-inline"><a href="../contact_us.php">Contact Us</a></li>
+        <li class="list-inline">Powered By: Spa M. & Scott W.</li>
     </ul>
 </footer>
 </html>

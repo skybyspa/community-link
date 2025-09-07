@@ -50,66 +50,81 @@ else:
     <html lang="en">
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Add Event</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     </head>
-    <body>
-    <h1>Add New Event</h1>
+    <body class="container my-4">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <h1 class="mb-4">Add New Event</h1>
 
-    <nav>
-        <ul>
-            <li><a href="../index.php">Home</a></li>
-            <li><a href="events.php">Events</a></li>
-            <li><a href="../volunteers/volunteers.php">Volunteers</a></li>
-            <li><a href="../organisations/organisations.php">Organisations</a></li>
-            <li><a href="../users/users.php">Users</a></li>
-            <li><a href="../contact_us.php">Contact Us</a></li>
-            <li><a href="../logout.php">Logout</a></li>
+    <nav class="navbar bg-body-tertiary">
+        <ul class="nav nav-pills w-100">
+            <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="events.php">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="../volunteers/volunteers.php">Volunteers</a></li>
+            <li class="nav-item"><a class="nav-link" href="../organisations/organisations.php">Organisations</a></li>
+            <li class="nav-item"><a class="nav-link" href="../users/users.php">Users</a></li>
+            <li class="nav-item"><a class="nav-link" href="../contact_us.php">Contact Us</a></li>
+            <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
         </ul>
     </nav>
 
     <br><br>
-    <button onclick="history.back();">Back </button><br><br>
+    <button onclick="history.back();" class="btn btn-secondary">Back </button>
+    <br><br>
 
-    <form method="post">
-        <label for="title">Event Title:</label><br>
-        <input type="text" id="title" name="title" required><br><br>
+    <form method="post" class="bg-body-tertiary p-4 rounded">
+        <div class="mb-3">
+            <label for="title" class="form-label">Event Title:</label>
+            <input type="text" id="title" name="title" class="form-control" required>
+        </div>
 
-        <label for="location">Location:</label><br>
-        <input type="text" id="location" name="location" required><br><br>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" id="location" name="location" class="form-control" required>
+        </div>
 
-        <label for="description">Description:</label><br>
-        <textarea id="description" name="description" cols="40" rows="5"></textarea><br><br>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description:</label>
+            <textarea id="description" name="description" rows="5" class="form-control"></textarea>
+        </div>
 
-        <label for="date">Date:</label><br>
-        <input type="date" id="date" name="date" required><br><br>
+        <div class="mb-3">
+            <label for="date" class="form-label">Date:</label>
+            <input type="date" id="date" name="date" class="form-control" required>
+        </div>
 
-        <label for="org_id">Organisation:</label><br>
-        <select id="org_id" name="org_id" required>
-            <option value="">== Please select an organisation ==</option>
-            <?php
-            // Prepare query to fetch all organisations
-            $orgStmt = $dbh->prepare("SELECT org_id, org_name FROM organisations ORDER BY org_name");
-            if ($orgStmt->execute() && $orgStmt->rowCount() > 0):
-                while ($org = $orgStmt->fetchObject()):
-                    $selected = (isset($_GET['org_id']) && $_GET['org_id'] == $org->org_id) ? "selected" : "";
-                    ?>
-                    <option value="<?= $org->org_id ?>" <?= $selected ?>><?= $org->org_name ?></option>
+        <div class="mb-3">
+            <label for="org_id" class="form-label">Organisation:</label>
+            <select id="org_id" name="org_id" class="form-select" required>
+                <option value="">== Please select an organisation ==</option>
                 <?php
-                endwhile;
-            endif;
-            ?>
-        </select><br><br>
+                $orgStmt = $dbh->prepare("SELECT org_id, org_name FROM organisations ORDER BY org_name");
+                if ($orgStmt->execute() && $orgStmt->rowCount() > 0):
+                    while ($org = $orgStmt->fetchObject()):
+                        $selected = (isset($_GET['org_id']) && $_GET['org_id'] == $org->org_id) ? "selected" : "";
+                        ?>
+                        <option value="<?= $org->org_id ?>" <?= $selected ?>><?= $org->org_name ?></option>
+                    <?php
+                    endwhile;
+                endif;
+                ?>
+            </select>
+        </div>
 
-        <input type="submit" value="Add Event">
+        <button type="submit" class="btn btn-primary">Add Event</button>
     </form>
+
+
+    <br><br>
     </body>
-    <footer>
-        <hr>
-        <ul>
-            <li>CommunityLink</li>
-            <li>© Copyright 2025</li>
-            <li><a href="../contact_us.php">Contact Us</a></li>
-            <li>Powered By: Spa M. & Scott W.</li>
+    <footer class="text-center mt-5 pt-3 border-top">
+        <ul class="list-inline">
+            <li class="list-inline"> CommunityLink</li>
+            <li class="list-inline">© Copyright 2025</li>
+            <li class="list-inline"><a href="../contact_us.php">Contact Us</a></li>
+            <li class="list-inline">Powered By: Spa M. & Scott W.</li>
         </ul>
     </footer>
     </html>

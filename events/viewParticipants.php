@@ -10,31 +10,33 @@
 
 <html lang="en_AU">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Event Volunteers</title>
-    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <style>
         table, th, td {
             border: 1px solid black;
         }
     </style>
 </head>
-<body>
-<h1>View Event Participants</h1>
-
-<nav>
-    <ul>
-        <li><a href="../index.php">Home</a></li>
-        <li><a href="events.php">Events</a></li>
-        <li><a href="../volunteers/volunteers.php">Volunteers</a></li>
-        <li><a href="../organisations/organisations.php">Organisations</a></li>
-        <li><a href="../users/users.php">Users</a></li>
-        <li><a href="../contact_us.php">Contact Us</a></li>
-        <li><a href="../logout.php">Logout</a></li>
+<body class="container my-4">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+<h1 class="mb-4">View Event Participants</h1>
+<nav class="navbar bg-body-tertiary">
+    <ul class="nav nav-pills w-100">
+        <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.php">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="../volunteers/volunteers.php">Volunteers</a></li>
+        <li class="nav-item"><a class="nav-link" href="../organisations/organisations.php">Organisations</a></li>
+        <li class="nav-item"><a class="nav-link" href="../users/users.php">Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="../contact_us.php">Contact Us</a></li>
+        <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
     </ul>
 </nav>
 
 <br><br>
-<button onclick="history.back();">Back </button>
+<button onclick="history.back();" class="btn btn-secondary">Back </button>
 
 <br><br>
 
@@ -47,18 +49,21 @@ $stmt = $dbh->prepare($query);
 
 <?php if ($stmt->execute() && $stmt->rowCount() > 0): ?>
 
-    <form>
-        <!-- drop down list -->
-        <label for="event">Select An Event:</label>
-        <select name="event_id" id="event" required>
-            <option value="">== Please select an event ==</option>
-            <?php while ($row = $stmt->fetchObject()): ?>
-                <option value="<?= $row->event_id ?>" <?= (isset($_GET['event_id']) && $_GET['event_id'] == $row->event_id) ? "selected" : "" ?>>
-                    <?= $row->title ?>
-                </option>
-            <?php endwhile; ?>
-        </select>
-        <input type="submit" value="Show Participants"/>
+    <form class="bg-body-tertiary p-4 rounded">
+        <div class="mb-3">
+            <label for="event" class="form-label">Select An Event:</label>
+            <select name="event_id" id="event" class="form-select" required>
+                <option value="">== Please select an event ==</option>
+                <?php while ($row = $stmt->fetchObject()): ?>
+                    <option value="<?= $row->event_id ?>"
+                        <?= (isset($_GET['event_id']) && $_GET['event_id'] == $row->event_id) ? "selected" : "" ?>>
+                        <?= $row->title ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Show Volunteers</button>
     </form>
 
 <?php endif; ?>
@@ -77,26 +82,28 @@ if (!empty($_GET['event_id'])) {
 
     if ($volun_stmt->execute([$_GET['event_id']]) && $volun_stmt->rowCount() > 0) { ?>
         <p><b>Volunteers participating in this event:</b></p>
-        <table>
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Full Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php while ($vol = $volun_stmt->fetchObject()): ?>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
                 <tr>
-                    <td><?=$vol->volunteer_id ?></td>
-                    <td><?=$vol->full_name ?></td>
-                    <td><?=$vol->email ?></td>
-                    <td><?=$vol->phone ?></td>
+                    <th scope="col">ID</th>
+                    <th scope="col">Full Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
                 </tr>
-            <?php endwhile; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                <?php while ($vol = $volun_stmt->fetchObject()): ?>
+                    <tr>
+                        <td scope="row"><?= $vol->volunteer_id ?></td>
+                        <td><?= $vol->full_name ?></td>
+                        <td><?= $vol->email ?></td>
+                        <td><?= $vol->phone ?></td>
+                    </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
     <?php } else { ?>
         <p>No volunteers participating in this event.</p>
     <?php }
@@ -104,13 +111,12 @@ if (!empty($_GET['event_id'])) {
 ?>
 </body>
 <br><br>
-<footer>
-    <hr>
-    <ul>
-        <li>CommunityLink</li>
-        <li>© Copyright 2025</li>
-        <li><a href="../contact_us.php">Contact Us</a></li>
-        <li>Powered By: Spa M. & Scott W.</li>
+<footer class="text-center mt-5 pt-3 border-top">
+    <ul class="list-inline">
+        <li class="list-inline"> CommunityLink</li>
+        <li class="list-inline">© Copyright 2025</li>
+        <li class="list-inline"><a href="../contact_us.php">Contact Us</a></li>
+        <li class="list-inline">Powered By: Spa M. & Scott W.</li>
     </ul>
 </footer>
 </html>
