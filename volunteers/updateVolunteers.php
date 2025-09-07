@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             ':phone' => $_POST['phone'],
             ':skills' => $_POST['skills'],
             ':profile_picture' => $filename,
-            ':status' => isset($_POST['status']) ? 1 : 0,
+            ':status' => $_POST['status'],
             ':volunteer_id' => $volunteer_id
         ]);
         // commit if success
@@ -147,6 +147,11 @@ $row = $volun_stmt->fetchObject();
         <input type="file" id="file" name="file" class="form-control">
     </div>
 
+    <div class="form-check mb-3">
+        <label><input type="radio" name="status" value="inactive" <?=$row->status=='inactive'?'checked':''?>> Inactive</label>
+        <label><input type="radio" name="status" value="active" <?=$row->status=='active'?'checked':''?>> Active</label>
+    </div>
+        
     <div class="form-check mb-3">
         <input type="checkbox" class="form-check-input" id="status" name="status" <?= $row->status ? 'checked' : '' ?>>
         <label class="form-check-label" for="status">Inactive</label>
