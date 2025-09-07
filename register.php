@@ -65,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <p class="mt-3">
     <a href="login.php" class="link-secondary">Login with an existing account</a>
 </p>
+<br><br>
 </body>
 <footer class="text-center mt-5 pt-3 border-top">
     <ul class="list-inline">
