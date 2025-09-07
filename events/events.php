@@ -104,10 +104,10 @@ $event = $event_stmt->fetch(PDO::FETCH_ASSOC);
 </body>
 <footer class="text-center mt-5 pt-3 border-top">
     <ul class="list-inline">
-        <li class="list-inline"> CommunityLink</li>
+        <li class="list-inline"> Community Link</li>
         <li class="list-inline">© Copyright 2025</li>
         <li class="list-inline"><a href="../contact_us.php">Contact Us</a></li>
-        <li class="list-inline">Powered By: Spa M. & Scott W.</li>
+        <li class="list-inline">Powered by: Spa M., Scott W.</li>
     </ul>
 </footer>
 </html>

@@ -20,6 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
             (:username, :password)";
     $stmt = $dbh->prepare($query);
 
+    // Hash the password before storing
+    $hashed_password = hash('sha256', $_POST['password']);
+
     // Start transaction
     $dbh->beginTransaction();
 
@@ -27,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
         // Execute the query
         $stmt->execute([
             'username' => $_POST['username'],
-            'password' => $_POST['password'],
+            'password' => $hashed_password,
         ]);
         $dbh->commit();
 
@@ -89,10 +92,10 @@ else:
     </body>
     <footer class="text-center mt-5 pt-3 border-top">
         <ul class="list-inline">
-            <li class="list-inline"> CommunityLink</li>
+            <li class="list-inline"> Community Link</li>
             <li class="list-inline">© Copyright 2025</li>
             <li class="list-inline"><a href="../contact_us.php">Contact Us</a></li>
-            <li class="list-inline">Powered By: Spa M. & Scott W.</li>
+            <li class="list-inline">Powered by: Spa M., Scott W.</li>
         </ul>
     </footer>
     </html>

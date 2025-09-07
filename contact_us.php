@@ -55,10 +55,10 @@ require_once("connection.php");
 
 <div class="mb-5">
     <h2>Email</h2>
-    <p class="mb-3">hello@commlink.org.au</p>
+    <p class="mb-4">hello@commlink.org.au</p>
 
     <h2>Phone</h2>
-    <p class="mb-3">(+61) 44 123 1999</p>
+    <p class="mb-4">(+61) 44 123 1999</p>
 
     <h2>Open Hours</h2>
     <p><strong>Clayton Office</strong></p>
@@ -70,10 +70,10 @@ require_once("connection.php");
 </body>
 <footer class="text-center mt-5 pt-3 border-top">
     <ul class="list-inline">
-        <li class="list-inline"> CommunityLink</li>
+        <li class="list-inline"> Community Link</li>
         <li class="list-inline">© Copyright 2025</li>
         <li class="list-inline"><a href="contact_us.php">Contact Us</a></li>
-        <li class="list-inline">Powered By: Spa M. & Scott W.</li>
+        <li class="list-inline">Powered by: Spa M., Scott W.</li>
     </ul>
 </footer>
 </html>

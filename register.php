@@ -40,16 +40,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>User Register</title></head>
-<body class="authentication">
-<h1>Please Register</h1>
-<form method="post">
-    <label for="username">Username</label>
-    <input type="text" id="username" name="username"/><br>
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password"/><br>
-    <input type="submit" value="Register"/>
+<head>
+    <meta charset="utf-8">
+    <title>User Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body class="authentication container my-4">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+<h1 class="mb-4">Please Register</h1>
+<form method="post" class="bg-body-tertiary p-4 rounded">
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" name="username" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
 </form>
-<p><a href="login.php">Or, login with an existing account</a></p>
+<p class="mt-3">
+    <a href="login.php" class="link-secondary">Login with an existing account</a>
+</p>
 </body>
+<footer class="text-center mt-5 pt-3 border-top">
+    <ul class="list-inline">
+        <li class="list-inline"> Community Link</li>
+        <li class="list-inline">© Copyright 2025</li>
+        <li class="list-inline"><a href="contact_us.php">Contact Us</a></li>
+        <li class="list-inline">Powered by: Spa M., Scott W.</li>
+    </ul>
+</footer>
 </html>
