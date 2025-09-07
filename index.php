@@ -71,7 +71,7 @@ require_once("connection.php");
     <h1>Bringing Happiness and Belonging</h1>
     <br><br>
 
-<?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && $volunteer_information):?>
+<?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && !empty($volunteer_information)):?>
 
     <h2 class="mb-4">Your Profile</h2>
     <p class="mt-3 mb-4">
