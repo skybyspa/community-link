@@ -42,7 +42,8 @@ CREATE TABLE users (
                        user_id INT AUTO_INCREMENT PRIMARY KEY,
                        username VARCHAR(50) NOT NULL,
                        password VARCHAR(255) NOT NULL,
-                       role ENUM('volunteer','admin') DEFAULT 'volunteer'
+                       role ENUM('volunteer','admin') DEFAULT 'volunteer',
+                       volunteer_id INT
 );
 
 -- Volunteer_Event table (junction table)
@@ -80,6 +81,13 @@ ALTER TABLE volunteer_event
 ALTER TABLE volunteer_event
     ADD CONSTRAINT fk_volunteer_event_event
         FOREIGN KEY (event_id) REFERENCES events(event_id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE;
+
+
+ALTER TABLE users
+    ADD CONSTRAINT fk_users_volunteers
+        FOREIGN KEY (volunteer_id) REFERENCES volunteers(volunteer_id)
             ON DELETE CASCADE
             ON UPDATE CASCADE;
 

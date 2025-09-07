@@ -9,6 +9,23 @@ global $dbh;
 require_once("connection.php");
 
 ?>
+<?php if (isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer'){
+    try{
+        $stmt = $dbh->prepare("SELECT volunteer_id FROM users WHERE user_id = :user_id");
+        $stmt->execute(['user_id' => $_SESSION['user_id']]);
+        $user = $stmt->fetchObject();
+
+        if($user && isset($user->volunteer_id)){
+            $volunteer_id = $user->volunteer_id;
+            $volunteer = $dbh->prepare("SELECT * FROM volunteers WHERE volunteer_id = :volunteer_id");
+            $volunteer->execute(['volunteer_id' => $volunteer_id]);
+            $volunteer_information = $volunteer->fetchObject();
+        }
+    } catch (PDOException $e) {
+        echo "Error: ". $e->getMessage();
+    }
+}
+    ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -23,29 +40,61 @@ require_once("connection.php");
     </style>
 </head>
 <body>
-<?php //if (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'){
-//    <h1>Community Link</h1>
-//
-//    <nav>
-//        <ul>
-//            <li><a href="index.php">Home</a></li>
-//            <li><a href="./events/events.php">Events</a></li>
-//            <li><a href="./volunteers/volunteers.php">Volunteers</a></li>
-//            <li><a href="./organisations/organisations.php">Organisations</a></li>
-//            <li><a href="./users/users.php">Users</a></li>
-//            <li><a href="contact_us.php">Contact Us</a></li>
-//            <li><a href="logout.php">Logout</a></li>
-//        </ul>
-//    </nav>
-//
-//
-//} else{
-//
-//
-//
-//}?>
+
+<?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && $volunteer_information):?>
+    <table class="table">
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Profile Picture</th>
+        <th scope="col">Full Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Phone</th>
+        <th scope="col">Skills</th>
+        <th scope="col">Status</th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <tr>
+        <th scope="row"><?= $volunteer_information->volunteer_id ?></th>
+        <td><?php if (!empty($volunteer_information->profile_picture)): ?>
+                <img src="../volunteers_profiles/<?php echo $volunteer_information->profile_picture; ?>" width="100">
+            <?php else: ?>
+                <img src="../volunteers_profiles/default.png" width="100">
+            <?php endif; ?>
+        </td>
+        <td class="full-name"><?= $volunteer_information->full_name ?></td>
+        <td><?= $volunteer_information->email ?></td>
+        <td><?= $volunteer_information->phone ?></td>
+        <td><?=$volunteer_information->skills ?></td>
+        <td><?=$volunteer_information->status ?></td>
+
+    </tr>
+    </tbody>
+
+    </table>
+    <p><a href="logout.php">Logout</a></p>
 
 
+<?php elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'):?>
+
+   <h1>Community Link</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="./events/events.php">Events</a></li>
+            <li><a href="./volunteers/volunteers.php">Volunteers</a></li>
+            <li><a href="./organisations/organisations.php">Organisations</a></li>
+            <li><a href="./users/users.php">Users</a></li>
+            <li><a href="contact_us.php">Contact Us</a></li>
+            <li><a href="logout.php">Logout</a></li>
+        </ul>
+    </nav>
+<?php else: ?>
+    <p><a href="login.php">Login</a></p>
+<?php endif; ?>
 <br>
 <p><b>Who We Are</b></p>
 <blockquote>
@@ -80,5 +129,5 @@ require_once("connection.php");
     </ul>
 </footer>
 </html>
-<?php //endif; ?>
+
 

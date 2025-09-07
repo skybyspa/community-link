@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $dbh->beginTransaction();
         $profilePicturePath = null;
         $filename = null;
+        $volunteers_id = null;
 
         // Handle file upload if provided
         if (isset($_FILES['file']) && $_FILES['file']['error'] == 0) {
@@ -36,20 +37,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 echo "<h1 style='color:red'>You must upload a PNG or JPG image!</h1>";
             }
         }
-        $stmt = $dbh->prepare(
-            "INSERT INTO `users`(`username`, `password`)
-             VALUES (:username, SHA2(:password, 0))");
+
 
         $stmt2 = $dbh->prepare(
             "INSERT INTO `volunteers`(`full_name`, `email`, `phone`, `skills`, `profile_picture`)
              VALUES (:full_name, :email, :phone, :skills, :profile_picture)"
         );
 
-        if (
-                ($stmt->execute([
-                'username' => $_POST['username'],
-                'password' => $_POST['password']
-            ])) && ($stmt2->execute([
+        if (($stmt2->execute([
                     'full_name' => $_POST['full_name'],
                     'email' => $_POST['email'],
                     'phone' => $_POST['phone'],
@@ -58,13 +53,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]))
 
         ) {
+            $volunteers_id = $dbh->lastInsertId();
+        } else {
+            $dbh->rollback();
+            echo "<h1>Cannot register!</h1><div>Error: " . $stmt2->errorInfo()[2] . "</div>";
+            exit;
+        }
+
+        $stmt = $dbh->prepare(
+
+            "INSERT INTO `users`(`username`, `password`, `volunteer_id`)
+             VALUES (:username, SHA2(:password, 0), :volunteer_id)");
+
+        if ($stmt->execute([
+            'username' => $_POST['username'],
+            'password' => $_POST['password'],
+            'volunteer_id' => $volunteers_id
+        ])
+
+        ) {
             $dbh->commit();
             header("Location: login.php");
             exit;
-        } else {
+        }else {
             $dbh->rollback();
             echo "<h1>Cannot register!</h1><div>Error: " . $stmt->errorInfo()[2] . "</div>";
+            exit;
         }
+
     }
 }
 ?>
@@ -92,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <input type="text" id="skills" name="skills" required/><br>
 
     <label for="file">Profile Picture</label>
-    <input type="file" id="file" name="file" required/><br>
+    <input type="file" id="file" name="file" /><br>
 
     <input type="submit" value="Register"/>
 </form>
