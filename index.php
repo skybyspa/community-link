@@ -104,6 +104,7 @@ require_once("connection.php");
             </tbody>
         </table>
     </div>
+    <p><a href="volunteers/volunteer_edit_profile.php?volunteer_id=<?= $volunteer_information->volunteer_id?>">Edit personal file</a></p>
     <br><br>
 
 <?php elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'):?>
@@ -154,4 +155,5 @@ require_once("connection.php");
     </ul>
 </footer>
 </html>
+
 
