@@ -22,8 +22,8 @@ if (isset($_SESSION['user_id'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_POST['username']) && !empty($_POST['password'])) {
         $stmt = $dbh->prepare(
-            "INSERT INTO `users`(`username`, `password`)
-             VALUES (:username, SHA2(:password, 0))"
+            "INSERT INTO `users`(`username`, `password`, `role`)
+             VALUES (:username, SHA2(:password, 256), 'admin')"
         );
         if ($stmt->execute([
 

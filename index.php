@@ -6,14 +6,29 @@
  * IMPORTANT Please use the following structure for testing 'http://localhost/ass_3'
  * This is in accordance with ED Post #120
  */
-?>
-
-<?php
 ob_start();
+session_start();
 global $dbh;
-require_once("authentication.php");
+require_once("connection.php");
 
 ?>
+<?php if (isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer'){
+    try{
+        $stmt = $dbh->prepare("SELECT volunteer_id FROM users WHERE user_id = :user_id");
+        $stmt->execute(['user_id' => $_SESSION['user_id']]);
+        $user = $stmt->fetchObject();
+
+        if($user && isset($user->volunteer_id)){
+            $volunteer_id = $user->volunteer_id;
+            $volunteer = $dbh->prepare("SELECT * FROM volunteers WHERE volunteer_id = :volunteer_id");
+            $volunteer->execute(['volunteer_id' => $volunteer_id]);
+            $volunteer_information = $volunteer->fetchObject();
+        }
+    } catch (PDOException $e) {
+        echo "Error: ". $e->getMessage();
+    }
+}
+    ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -29,8 +44,48 @@ require_once("authentication.php");
 </head>
 <body class="container my-4">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-    <?php if (isset($_SESSION['user_id'])): ?>
     <h5 class="mb-4">Community Link</h5>
+<body>
+
+<?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && $volunteer_information):?>
+    <table class="table">
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Profile Picture</th>
+        <th scope="col">Full Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Phone</th>
+        <th scope="col">Skills</th>
+        <th scope="col">Status</th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <tr>
+        <th scope="row"><?= $volunteer_information->volunteer_id ?></th>
+        <td><?php if (!empty($volunteer_information->profile_picture)): ?>
+                <img src="volunteers_profiles/<?php echo $volunteer_information->profile_picture; ?>" width="100">
+            <?php else: ?>
+                <img src="volunteers_profiles/default.png" width="100">
+            <?php endif; ?>
+        </td>
+        <td class="full-name"><?= $volunteer_information->full_name ?></td>
+        <td><?= $volunteer_information->email ?></td>
+        <td><?= $volunteer_information->phone ?></td>
+        <td><?=$volunteer_information->skills ?></td>
+        <td><?=$volunteer_information->status ?></td>
+
+    </tr>
+    </tbody>
+
+    </table>
+    <p><a href="logout.php">Logout</a></p>
+
+
+<?php elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'):?>
+
+   <h1>Community Link</h1>
 
     <nav class="navbar bg-body-tertiary">
         <ul class="nav nav-pills w-100">
@@ -61,6 +116,23 @@ require_once("authentication.php");
             </p>
         </blockquote>
     </section>
+<?php else: ?>
+    <p><a href="login.php">Login</a></p>
+    <p>no</p>
+
+<?php endif; ?>
+<br>
+<p><b>Who We Are</b></p>
+<blockquote>
+    At Commlink, we believe that stronger communities are built through connection,
+    compassion, and action. We bring together passionate volunteers and dedicated
+    partner organisations to create meaningful change across Victoria. From supporting
+    local food drives and environmental initiatives to providing hands-on help at community
+    events, Commlink is more than a platform—it’s a movement of people working side by side
+    to make a positive impact. Whether you’re lending your skills, your time, or your heart,
+    you’ll find a place with us to contribute and grow.
+</blockquote>
+<br>
 
     <!-- Why Volunteer -->
     <section class="mb-5">
@@ -87,5 +159,4 @@ require_once("authentication.php");
     </ul>
 </footer>
 </html>
-<?php endif; ?>
 

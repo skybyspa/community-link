@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS volunteers;
 DROP TABLE IF EXISTS organisations;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS messages;
+DROP TABLE IF EXISTS messages;
 
 -- Organisations table
 CREATE TABLE organisations (
@@ -40,7 +41,9 @@ CREATE TABLE events (
 CREATE TABLE users (
                        user_id INT AUTO_INCREMENT PRIMARY KEY,
                        username VARCHAR(50) NOT NULL,
-                       password VARCHAR(255) NOT NULL
+                       password VARCHAR(255) NOT NULL,
+                       role ENUM('volunteer','admin') DEFAULT 'volunteer',
+                       volunteer_id INT
 );
 
 -- Volunteer_Event table (junction table)
@@ -49,6 +52,16 @@ CREATE TABLE volunteer_event (
                                  event_id INT,
                                  PRIMARY KEY (volunteer_id, event_id)
 );
+
+CREATE TABLE messages (
+                          message_id           INT AUTO_INCREMENT PRIMARY KEY,
+                          full_name    VARCHAR(100) NOT NULL ,
+                          email        VARCHAR(255) NOT NULL,
+                          phone        VARCHAR(50) NOT NULL ,
+                          message      TEXT         NOT NULL,
+                          replied      ENUM('unreplied', 'replied')   NOT NULL DEFAULT 'unreplied'
+);
+
 
 
 
@@ -68,6 +81,13 @@ ALTER TABLE volunteer_event
 ALTER TABLE volunteer_event
     ADD CONSTRAINT fk_volunteer_event_event
         FOREIGN KEY (event_id) REFERENCES events(event_id)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE;
+
+
+ALTER TABLE users
+    ADD CONSTRAINT fk_users_volunteers
+        FOREIGN KEY (volunteer_id) REFERENCES volunteers(volunteer_id)
             ON DELETE CASCADE
             ON UPDATE CASCADE;
 
