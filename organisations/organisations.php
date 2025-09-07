@@ -26,8 +26,16 @@ $org_stmt->execute();
     <title>Organisations List</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <style>
-        table, tr, th, td {
-            border: 1px black solid;
+        table {
+            border-collapse: collapse; 
+            width: 100%; 
+        }
+        th, td {
+            border: 1px solid #dee2e6; 
+            padding: 0.5rem; 
+        }
+        th {
+            background-color: #f8f9fa; 
         }
     </style>
 </head>
