@@ -45,7 +45,9 @@ require_once("connection.php");
         <li class="nav-item"><a class="nav-link" href="./organisations/organisations.php">Organisations</a></li>
         <li class="nav-item"><a class="nav-link" href="./users/users.php">Users</a></li>
         <li class="nav-item"><a class="nav-link active" href="contact_us.php">Contact Us</a></li>
-        <li class="nav-item ms-auto"><a class="nav-link text-danger" href="logout.php">Logout</a></li>
+        <!-- messages, logout right-aligned -->
+        <li class="nav-item ms-auto"><a class="nav-link" href="./messages/view_messages.php">Messages</a></li>
+        <li class="nav-item"><a class="nav-link text-danger" href="logout.php">Logout</a></li>
     </ul>
 </nav>
 
@@ -85,11 +87,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'):
         ]);
 
         $msg = "Message from: ". $_POST['full_name']."(".$_POST['email'].")"."\nPhone number: ".$_POST['phone']."\nContent: ".$_POST['message'];
-        $mail = mail(
-            "amy.tan@communitylink.com",
-            "Subject of CommunityLink email",
-            $msg
-        );
+
+        // Works in Mac. Causes Warning to show up in Windows but message is still sent through
+//        try {
+//            $mail = mail(
+//                "amy.tan@communitylink.com",
+//                "Subject of CommunityLink email",
+//                $msg
+//            );
+//        } catch (PDOException $e) {
+//            displayPDOError($e);
+//        }
 
         echo "Message sent!";
     } catch (PDOException $e) {

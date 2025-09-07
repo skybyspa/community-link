@@ -57,12 +57,14 @@ $event = $event_stmt->fetch(PDO::FETCH_ASSOC);
 <nav class="navbar bg-body-tertiary">
     <ul class="nav nav-pills w-100">
         <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
-        <li class="nav-item"><a class="nav-link active" href="events.php">Events</a></li>
+        <li class="nav-item"><a class="nav-link active" href="../events/events.php">Events</a></li>
         <li class="nav-item"><a class="nav-link" href="../volunteers/volunteers.php">Volunteers</a></li>
         <li class="nav-item"><a class="nav-link" href="../organisations/organisations.php">Organisations</a></li>
         <li class="nav-item"><a class="nav-link" href="../users/users.php">Users</a></li>
         <li class="nav-item"><a class="nav-link" href="../contact_us.php">Contact Us</a></li>
-        <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
+        <!-- messages, logout right-aligned -->
+        <li class="nav-item ms-auto"><a class="nav-link" href="../messages/view_messages.php">Messages</a></li>
+        <li class="nav-item"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
     </ul>
 </nav>
 

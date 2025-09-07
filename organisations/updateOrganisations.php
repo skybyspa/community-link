@@ -74,16 +74,18 @@ else:
         <body class="container my-4">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
         <h5 class="mb-4">Community Link</h5>
-        
+
         <nav class="navbar bg-body-tertiary">
             <ul class="nav nav-pills w-100">
                 <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="../events/events.php">Events</a></li>
                 <li class="nav-item"><a class="nav-link" href="../volunteers/volunteers.php">Volunteers</a></li>
-                <li class="nav-item"><a class="nav-link active" href="organisations.php">Organisations</a></li>
+                <li class="nav-item"><a class="nav-link active" href="../organisations/organisations.php">Organisations</a></li>
                 <li class="nav-item"><a class="nav-link" href="../users/users.php">Users</a></li>
                 <li class="nav-item"><a class="nav-link" href="../contact_us.php">Contact Us</a></li>
-                <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
+                <!-- messages, logout right-aligned -->
+                <li class="nav-item ms-auto"><a class="nav-link" href="../messages/view_messages.php">Messages</a></li>
+                <li class="nav-item"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
             </ul>
         </nav>
         

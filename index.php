@@ -62,7 +62,9 @@ require_once("connection.php");
             <li class="nav-item"><a class="nav-link" href="./organisations/organisations.php">Organisations</a></li>
             <li class="nav-item"><a class="nav-link" href="./users/users.php">Users</a></li>
             <li class="nav-item"><a class="nav-link" href="contact_us.php">Contact Us</a></li>
-            <li class="nav-item ms-auto"><a class="text-danger nav-link" href="logout.php">Logout</a></li>
+            <!-- messages, logout right-aligned -->
+            <li class="nav-item ms-auto"><a class="nav-link" href="./messages/view_messages.php">Messages</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="logout.php">Logout</a></li>
         </ul>
     </nav>
     <br><br>
@@ -72,6 +74,9 @@ require_once("connection.php");
 <?php if(isset($_SESSION['user_id']) && $_SESSION['role'] == 'volunteer' && $volunteer_information):?>
 
     <h2 class="mb-4">Your Profile</h2>
+    <p class="mt-3 mb-4">
+        <a href="volunteers/volunteer_edit_profile.php?volunteer_id=<?= $volunteer_information->volunteer_id?>">Edit my profile</a>
+    </p>
     <div class="table-responsive bg-body-tertiary p-3 rounded">
         <table class="table mb-0">
             <thead>
@@ -104,7 +109,6 @@ require_once("connection.php");
             </tbody>
         </table>
     </div>
-    <p><a href="volunteers/volunteer_edit_profile.php?volunteer_id=<?= $volunteer_information->volunteer_id?>">Edit personal file</a></p>
     <br><br>
 
 <?php elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'admin'):?>

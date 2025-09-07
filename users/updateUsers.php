@@ -80,9 +80,11 @@ else:
                 <li class="nav-item"><a class="nav-link" href="../events/events.php">Events</a></li>
                 <li class="nav-item"><a class="nav-link" href="../volunteers/volunteers.php">Volunteers</a></li>
                 <li class="nav-item"><a class="nav-link" href="../organisations/organisations.php">Organisations</a></li>
-                <li class="nav-item"><a class="nav-link active" href="users.php">Users</a></li>
+                <li class="nav-item"><a class="nav-link active" href="../users/users.php">Users</a></li>
                 <li class="nav-item"><a class="nav-link" href="../contact_us.php">Contact Us</a></li>
-                <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
+                <!-- messages, logout right-aligned -->
+                <li class="nav-item ms-auto"><a class="nav-link" href="../messages/view_messages.php">Messages</a></li>
+                <li class="nav-item"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
             </ul>
         </nav>
 

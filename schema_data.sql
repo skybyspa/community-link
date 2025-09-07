@@ -1,9 +1,8 @@
 DROP TABLE IF EXISTS volunteer_event;
 DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS volunteers;
 DROP TABLE IF EXISTS organisations;
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS messages;
 DROP TABLE IF EXISTS messages;
 
 -- Organisations table
@@ -59,7 +58,7 @@ CREATE TABLE messages (
                           email        VARCHAR(255) NOT NULL,
                           phone        VARCHAR(50) NOT NULL ,
                           message      TEXT         NOT NULL,
-                          replied      ENUM('unreplied', 'replied')   NOT NULL DEFAULT 'unreplied'
+                          replied      ENUM('Not replied', 'Replied')   NOT NULL DEFAULT 'Not replied'
 );
 
 
