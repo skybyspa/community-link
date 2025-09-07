@@ -53,7 +53,7 @@ $user_stmt->execute();
 
 <br><br>
 
-<div class="table-responsive">
+<div class="table-responsive p-3 bg-light">
     <table class="table mb-0">
         <thead>
         <tr>
@@ -78,6 +78,7 @@ $user_stmt->execute();
         </tbody>
     </table>
 </div>
+
 <br><br>
 </body>
 <footer class="text-center mt-5 pt-3 border-top">

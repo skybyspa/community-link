@@ -45,30 +45,34 @@ require_once("authentication.php");
     </nav>
 
 <br><br>
-<h4>Who We Are</h4>
-<blockquote class="blockquote">
-    <p>
-        At Commlink, we believe that stronger communities are built through connection,
-        compassion, and action. We bring together passionate volunteers and dedicated
-        partner organisations to create meaningful change across Victoria. From supporting
-        local food drives and environmental initiatives to providing hands-on help at community
-        events, Commlink is more than a platform—it’s a movement of people working side by side
-        to make a positive impact. Whether you’re lending your skills, your time, or your heart,
-        you’ll find a place with us to contribute and grow.
-    </p>
-</blockquote>
-<br>
+    <!-- Who We Are -->
+    <section class="mb-5">
+        <h4>Who We Are</h4>
+        <blockquote class="blockquote">
+            <p>
+                At Commlink, we believe that stronger communities are built through connection,
+                compassion, and action. We bring together passionate volunteers and dedicated
+                partner organisations to create meaningful change across Victoria. From supporting
+                local food drives and environmental initiatives to providing hands-on help at community
+                events, Commlink is more than a platform—it’s a movement of people working side by side
+                to make a positive impact. Whether you’re lending your skills, your time, or your heart,
+                you’ll find a place with us to contribute and grow.
+            </p>
+        </blockquote>
+    </section>
 
-<br>
-<h4>Why Volunteer?</h4>
-<blockquote class="blockquote">
-    <p>
-        "Volunteering at Commlink lets you make a real difference, connect with your community,
-        and be part of something meaningful. Find purpose and happiness. Every contribution counts,
-        and every volunteer matters."
-    </p>
-    <footer class="blockquote-footer">August Sunlight, CEO of Community Link</footer>
-</blockquote>
+    <!-- Why Volunteer -->
+    <section class="mb-5">
+        <h4>Why Volunteer?</h4>
+        <blockquote class="blockquote">
+            <p>
+                "Volunteering at Commlink lets you make a real difference, connect with your community,
+                and be part of something meaningful. Find purpose and happiness. Every contribution counts,
+                and every volunteer matters."
+            </p>
+            <footer class="blockquote-footer">August Sunlight, CEO of Community Link</footer>
+        </blockquote>
+    </section>
     
 <br><br>
 

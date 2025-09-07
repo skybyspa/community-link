@@ -54,7 +54,7 @@ $volun_stmt->execute();
 
 <br><br>
 
-<div class="table-responsive">
+<div class="table-responsive bg-light p-3">
     <table class="table mb-0">
         <thead>
         <tr>

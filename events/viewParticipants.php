@@ -82,8 +82,8 @@ if (!empty($_GET['event_id'])) {
 
     if ($volun_stmt->execute([$_GET['event_id']]) && $volun_stmt->rowCount() > 0) { ?>
         <p><b>Volunteers participating in this event:</b></p>
-        <div class="table-responsive">
-            <table class="table">
+        <div class="table-responsive bg-light p-3">
+            <table class="table mb-0">
                 <thead>
                 <tr>
                     <th scope="col">ID</th>
