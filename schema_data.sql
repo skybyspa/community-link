@@ -140,43 +140,43 @@ VALUES
     ('Sunrise Walkathon', 'Coastal Walk, Gold Coast', 'Morning walk fundraiser.', '2025-11-20', 11),
     ('Ocean Cleanup Dive', 'Great Barrier Reef', 'Underwater cleanup activity.', '2025-11-25', 12);
 
--- Users (password comes pre-hashed)
+-- Users (password comes should not be hashed)
 INSERT INTO users (username, password, role) VALUES
 -- password: password123
-('amy_w', 'password123', 'volunteer'),
+('amy_w', 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f', 'volunteer'),
 
 -- password: hunter2
 ('liam_b', 'f52fbd32b2b3b86ff88ef6c490628285f482af15ddcb29541f94bcf526a3f6c7', 'volunteer'),
 
 -- password: s0ph!aPass
-('sophia_n', 'de3218f94cefd67edb569c9f1b2dbf1632c3d421193537d9cc788e505757f52b', 'volunteer'),
+('sophia_n', '2226044238e00c60c89b8c6366e690b6a824ef57abf4d670893b8e2bf4725712', 'volunteer'),
 
 -- password: chloeSecure
-('chloe_s', '98e462a8ef7e8a574f3eea9c06a4c106e8a9437eb6365f4157ab02b8ecf8d146', 'volunteer'),
+('chloe_s', 'e74382bad7345fd6fdce398941d8806b51112646a0b92f7ef28fd8cc61b34e15', 'volunteer'),
 
 -- password: emmaPass!
-('emma_j', 'effb733c441e6af11dd26ec18954a356992cbf35305d6c90f2f9ab4d91b166f1', 'volunteer'),
+('emma_j', '06a8138846c1983977aa29ed0281f5a6939c8ec700ee783d0b0474cecff03eea', 'volunteer'),
 
 -- password: liamPW2025
-('liam_w', 'd27e1e34db2b6939d0f1c92c60a19a20829a1e069405eeb9f123eedcdebb208a', 'volunteer'),
+('liam_w', '5331ca8fb7f470675c7b8fae875800f8650a1b2617e2b10f0c4794d3e638012e', 'volunteer'),
 
 -- password: oliviaSecure
-('olivia_b', '4ec75d65e1eb2759c4c28ee924c85b0ecacbcdfc108d41ef573e66398b836d5f', 'volunteer'),
+('olivia_b', 'f0f0ecf2604d699112cb205aab8dc2894745eead3ec29ed621ecf31c24c33152', 'volunteer'),
 
 -- password: noahStrong
-('noah_j', 'fd2c7fa0dc1e8c71e91a57359f650b77ee9c8b3c7982d8d85d7b2bdf01fcb29f', 'volunteer'),
+('noah_j', '0b871f09788f36b4e5a9d5799f79d2c7e1f52cd1cee08948c47a5c2991f88032', 'volunteer'),
 
 -- password: avaPass#1
-('ava_g', 'b64b3b8c5df4ef05375cd20269ac4704796d4935c5d7a9c358141a373e58b063', 'volunteer'),
+('ava_g', '9ecab0769a95c82a9267f9d3f3aa647ea59b800f25a3f562769c37e7aebc73a9', 'volunteer'),
 
 -- password: isaSafe2025
-('isabella_l', 'd00c11b7db63d2c8fcb430e5052588c588f235c05d6f064be9e5ef891bcf1e56', 'volunteer'),
+('isabella_l', '5e768f1040cb2adcc89957c9d5d02f7cdf08060985d34fef0d66e48cfb635a99', 'volunteer'),
 
 -- password: masonPW@123
-('mason_c', '19007d842b3c49f93a859a50785040b82c6e94d462df2f7ae48ad3fc5f5a565c', 'volunteer'),
+('mason_c', 'c05ba241351cbaab10fb477f43a7cbb1aa7f371a74bfdd9fc5a368b0c6858b9d', 'volunteer'),
 
--- password: superSecure!  (this one is the admin)
-('volunteer_admin', '05d0c2f86ff007a06591cfedffdecc2cc2b24ef2228e91a09efae6ce238df0e8', 'admin');
+-- password: superSecure!  (this one is admin)
+('volunteer_admin', '7b6a5780cc1e7a1c0a41e9bcc3ac72266871fbb03fd37c4df321892ed9d3b43b', 'admin');
 
 
 -- Volunteer_Event
@@ -194,15 +194,3 @@ VALUES
     (10, 9), -- Ava → Chocolate Fundraiser
     (11, 10), -- Isabella → Mars Seminar
     (12, 12); -- Mason → Ocean Cleanup
-
-INSERT INTO messages (full_name, email, phone, message, replied)
-VALUES
-    (Amy Williams, Amy_Williams@gmail.com, 0412345678, 'Hi', 'Not replied'),
-    (James Williams, James_Williams@gmail.com, 0412345678, 'Hello', 'Not replied'),
-    (Alex Williams, Alex@gmail.com, 0412345678, 'How are you', 'Not replied'),
-    (Bob Williams, Bob@gmail.com, 0413445678, 'Hi', 'Not replied'),
-    (Jack Williams, Jack@gmail.com, 0412345678, 'Hello', 'Not replied'),
-    (Cindy Williams, Cindy@gmail.com, 0567345678, 'How are you', 'Not replied'),
-    (Steve Williams, Steve@gmail.com, 0412345678, 'All good', 'Not replied'),
-    (Ray Williams, Ray@gmail.com, 0412367878, 'Hi', 'Not replied'),
-    (Tom Williams, Tom@gmail.com, 0789345678, 'Hi', 'Not replied');
