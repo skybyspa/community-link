@@ -56,7 +56,7 @@ else:
     </head>
     <body class="container my-4">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-    <h1 class="mb-4">Add New Event</h1>
+    <h5 class="mb-4">Community Link</h5>
 
     <nav class="navbar bg-body-tertiary">
         <ul class="nav nav-pills w-100">
@@ -70,6 +70,8 @@ else:
         </ul>
     </nav>
 
+    <br><br>
+    <h1>Add New Event</h1>
     <br><br>
     <button onclick="history.back();" class="btn btn-secondary">Back </button>
     <br><br>

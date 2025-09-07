@@ -69,7 +69,7 @@ $assigned = $assignedStmt->fetchAll(PDO::FETCH_COLUMN);
 
 </head>
 <body class="container my-4">
-<h1 class="mb-4">Assign Volunteers to: <?= $event['title'] ?></h1>
+<h5 class="mb-4">Community Link</h5>
 
 <nav class="navbar bg-body-tertiary">
     <ul class="nav nav-pills w-100">
@@ -82,6 +82,9 @@ $assigned = $assignedStmt->fetchAll(PDO::FETCH_COLUMN);
         <li class="nav-item ms-auto"><a class="nav-link text-danger" href="../logout.php">Logout</a></li>
     </ul>
 </nav>
+
+<br><br>
+<h1>Assign Volunteers: <?= $event['title'] ?></h1>
 
 <br><br>
 <button onclick="history.back();" class="btn btn-secondary">Back </button><br><br>
