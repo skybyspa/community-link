@@ -54,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="authentication container my-4">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-
-<h1 class="mb-4">Login</h1>
+<h1 class="mb-5">Community Link</h1>
+<h3 class="mb-3">Login</h3>
 
 <form method="post" class="bg-body-tertiary p-4 rounded">
     <div class="mb-3">
