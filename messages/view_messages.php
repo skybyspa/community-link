@@ -26,7 +26,7 @@ $message_stmt->execute();
 
 <nav>
     <ul>
-        <li><a href="../../index.php">Home</a></li>
+        <li><a href="../index.php">Home</a></li>
         <li><a href="../events/events.php">Events</a></li>
         <li><a href="../volunteers/volunteers.php">Volunteers</a></li>
         <li><a href="../organisations/organisations.php">Organisations</a></li>
@@ -43,6 +43,7 @@ $message_stmt->execute();
 <table class="table">
     <thead>
     <tr>
+        <th scope="col">Message number</th>
         <th scope="col">Full name</th>
         <th scope="col">Email</th>
         <th scope="col">Phone</th>

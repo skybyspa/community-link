@@ -74,6 +74,7 @@ require_once("connection.php");
     </tbody>
 
     </table>
+    <p><a href="volunteers/volunteer_edit_profile.php?volunteer_id=<?= $volunteer_information->volunteer_id?>">Edit personal file</a></p>
     <p><a href="logout.php">Logout</a></p>
 
 
@@ -88,13 +89,14 @@ require_once("connection.php");
             <li><a href="./volunteers/volunteers.php">Volunteers</a></li>
             <li><a href="./organisations/organisations.php">Organisations</a></li>
             <li><a href="./users/users.php">Users</a></li>
-            <li><a href="contact_us.php">Contact Us</a></li>
+            <li><a href="./messages/view_messages.php">View messages</a></li>
             <li><a href="logout.php">Logout</a></li>
         </ul>
     </nav>
 <?php else: ?>
+    <p>You haven't logged in</p>
     <p><a href="login.php">Login</a></p>
-    <p>no</p>
+
 
 <?php endif; ?>
 <br>
