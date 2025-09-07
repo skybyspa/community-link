@@ -194,15 +194,3 @@ VALUES
     (10, 9), -- Ava → Chocolate Fundraiser
     (11, 10), -- Isabella → Mars Seminar
     (12, 12); -- Mason → Ocean Cleanup
-
-INSERT INTO messages (full_name, email, phone, message, replied)
-VALUES
-    (Amy Williams, Amy_Williams@gmail.com, 0412345678, 'Hi', 'Not replied'),
-    (James Williams, James_Williams@gmail.com, 0412345678, 'Hello', 'Not replied'),
-    (Alex Williams, Alex@gmail.com, 0412345678, 'How are you', 'Not replied'),
-    (Bob Williams, Bob@gmail.com, 0413445678, 'Hi', 'Not replied'),
-    (Jack Williams, Jack@gmail.com, 0412345678, 'Hello', 'Not replied'),
-    (Cindy Williams, Cindy@gmail.com, 0567345678, 'How are you', 'Not replied'),
-    (Steve Williams, Steve@gmail.com, 0412345678, 'All good', 'Not replied'),
-    (Ray Williams, Ray@gmail.com, 0412367878, 'Hi', 'Not replied'),
-    (Tom Williams, Tom@gmail.com, 0789345678, 'Hi', 'Not replied');
