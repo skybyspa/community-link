@@ -8,7 +8,7 @@ session_start();
 require_once("connection.php");
 global $dbh;
 
-if (isset($_SESSION['user_id'])) {
+if (isset($_SESSION['user_id']) && !empty($_SESSION['role'])) {
     header("Location: /ass_3/index.php");
     exit;
 }
@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_POST['username']) && !empty($_POST['password'])) {
 
         $stmt = $dbh->prepare(
-            "SELECT `user_id` FROM `users` WHERE `username` = ? AND `password` = ?"
+            "SELECT `user_id`, `role`, `volunteer_id`  FROM `users` WHERE `username` = ? AND `password` = ?"
         );
         if ($stmt->execute([
                 $_POST['username'],
@@ -27,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $row = $stmt->fetchObject();
             $_SESSION['user_id']  = $row->user_id;
             $_SESSION['role']  = $row->role;
+            $_SESSION['volunteer_id']  = $row->volunteer_id;
 
 
             header("Location: /ass_3/index.php");

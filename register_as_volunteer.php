@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $filename = basename($_FILES['file']['name']);
 
-                $fileDestination = "../volunteers_profiles" . DIRECTORY_SEPARATOR . $_FILES['file']['name'];
+                $fileDestination = "volunteers_profiles" . DIRECTORY_SEPARATOR . $_FILES['file']['name'];
 
                 if (move_uploaded_file($_FILES['file']['tmp_name'], $fileDestination)) {
                     echo "<h1>File is uploaded and stored successfully!</h1>";
@@ -62,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $stmt = $dbh->prepare(
 
-            "INSERT INTO `users`(`username`, `password`, `volunteer_id`)
-             VALUES (:username, SHA2(:password, 0), :volunteer_id)");
+            "INSERT INTO `users`(`username`, `password`, `role`, `volunteer_id`)
+             VALUES (:username, SHA2(:password, 256), 'volunteer', :volunteer_id)");
 
         if ($stmt->execute([
             'username' => $_POST['username'],

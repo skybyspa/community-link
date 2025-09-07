@@ -59,9 +59,9 @@ require_once("connection.php");
     <tr>
         <th scope="row"><?= $volunteer_information->volunteer_id ?></th>
         <td><?php if (!empty($volunteer_information->profile_picture)): ?>
-                <img src="../volunteers_profiles/<?php echo $volunteer_information->profile_picture; ?>" width="100">
+                <img src="volunteers_profiles/<?php echo $volunteer_information->profile_picture; ?>" width="100">
             <?php else: ?>
-                <img src="../volunteers_profiles/default.png" width="100">
+                <img src="volunteers_profiles/default.png" width="100">
             <?php endif; ?>
         </td>
         <td class="full-name"><?= $volunteer_information->full_name ?></td>
@@ -94,6 +94,8 @@ require_once("connection.php");
     </nav>
 <?php else: ?>
     <p><a href="login.php">Login</a></p>
+    <p>no</p>
+
 <?php endif; ?>
 <br>
 <p><b>Who We Are</b></p>
