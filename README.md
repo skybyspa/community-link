@@ -13,9 +13,6 @@
 - Spa Mahapiyasilp (33728119). Submitted on 9/7/2025
 - Scott Ma (34300503). Submitted on 9/7/2025
 
-## A link to your assignment’s FIT GitLab repository page
-- https://git.infotech.monash.edu/fit2104/fit2104-2025-s2/group-assessment-repo/Lab03_Group02
-
 ## Credentials to access your system (username and password for the login page)
 #### Login as admin:
 - Username: volunteer_admin
